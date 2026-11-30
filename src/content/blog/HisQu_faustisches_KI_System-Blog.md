@@ -5,7 +5,7 @@ date: "2026-11-30T20:00:00"
 authors: [ "RGS, LN" ]
 location: "Jena"
 image:
-  src: "../../assets/blog/mephisto_blog.jpg"
+  src: "../../assets/blog/mephisto_Blog.jpg"
   alt: "Visualisierung RG und lesen"
 readTime: "7 min"
 category: "Methodik"
