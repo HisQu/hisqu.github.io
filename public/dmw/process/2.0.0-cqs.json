@@ -1,0 +1,587 @@
+{
+  "engine": "dmw-embedded-checks/2 (reasoning owl_2_rl; SHACL engine pyshacl_oxigraph; pyshacl 0.40.1, reasonable 0.4.4, pyoxigraph 0.5.12, rdflib 7.6.0)",
+  "format": "dmw-release-questions/1",
+  "ontology": "https://w3id.org/hisqu/dmw/process",
+  "questions": [
+    {
+      "expected": {"kind": "boolean", "value": false},
+      "id": "01a18132-adb5-741a-96a3-f58516061375",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-01: Is any step definition, tool or other item version typed p-plan:Step, as stated or as the OWL 2 RL closure with the DMW process ontology infers? The closure holds no P-Plan axioms, so a step's properties on an item version do not make it a p-plan:Step here: process shape PS-16 reports those."
+      },
+      "result": {"solution_count": null, "status": "pass", "summary": "Gave the expected answer."},
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX p-plan: <http://purl.org/net/p-plan#>\nASK { ?version a dmwp:ItemVersion , p-plan:Step }\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>",
+            "<http://purl.org/wf4ever/wfdesc#hasInput>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>",
+            "<http://purl.org/wf4ever/wfdesc#hasOutput>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111>",
+            "<http://purl.org/wf4ever/wfdesc#hasInput>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111>",
+            "<http://purl.org/wf4ever/wfdesc#hasOutput>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places>"
+          ]
+        ],
+        "variables": ["workflow", "direction", "parameter"]
+      },
+      "id": "01a18132-adb6-726d-a40f-69f9ac2563bb",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-04: Which Workflow-level parameters are Bioschemas FormalParameters, and in which direction?"
+      },
+      "result": {
+        "solution_count": 4,
+        "status": "pass",
+        "summary": "Gave exactly the 4 expected solutions."
+      },
+      "sparql": "PREFIX bioschemas: <https://bioschemas.org/terms/>\nPREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX wfdesc: <http://purl.org/wf4ever/wfdesc#>\nSELECT ?workflow ?direction ?parameter WHERE {\n    ?workflow a dmwp:Workflow ; ?direction ?parameter .\n    VALUES ?direction { wfdesc:hasInput wfdesc:hasOutput }\n    ?parameter a bioschemas:FormalParameter .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://w3id.org/hisqu/dmw/process#modelUse>",
+            "<https://w3id.org/hisqu/dmw/process#hasModelUse>",
+            "\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>"
+          ],
+          [
+            "<https://w3id.org/hisqu/dmw/process#selectorKind>",
+            "<https://w3id.org/hisqu/dmw/process#hasSelectorKind>",
+            "\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>"
+          ]
+        ],
+        "variables": ["term", "replacement", "equivalent"]
+      },
+      "id": "01a18132-adb7-7539-9af6-cef33fade40f",
+      "inference": "none",
+      "question": {
+        "en": "CQ-05: Which terms of DMW's ontologies are deprecated, what replaces them, and is the replacement an equivalence?"
+      },
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dcterms: <http://purl.org/dc/terms/>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT ?term ?replacement ?equivalent WHERE {\n    ?term owl:deprecated true ; dcterms:isReplacedBy ?replacement .\n    FILTER (STRSTARTS(STR(?term), \"https://w3id.org/hisqu/dmw/\"))\n    BIND (EXISTS { ?term owl:equivalentClass|owl:equivalentProperty ?replacement } AS ?equivalent)\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["subject", "predicate", "object"]
+      },
+      "id": "01a18132-adb8-7616-8db8-d2c167d891cd",
+      "inference": "none",
+      "question": {"en": "CQ-06: Does any statement in the file redefine a standard term?"},
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX obo: <http://purl.obolibrary.org/obo/>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?subject ?predicate ?object WHERE {\n    {\n        ?subject ?predicate ?object .\n        { ?subject a ?declared } UNION { GRAPH <urn:dmw:check-run:held> { ?subject a ?declared } }\n        FILTER (?declared IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty, rdfs:Datatype))\n        FILTER (isIRI(?subject) && !STRSTARTS(STR(?subject), \"https://w3id.org/hisqu/dmw/\"))\n        FILTER NOT EXISTS { ?subject a dmwp:Item }\n        FILTER (?predicate != rdf:type\n            || ?object NOT IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty, rdfs:Datatype))\n        FILTER NOT EXISTS {\n            ?ontology dmwp:literalType ?subject .\n            FILTER (?predicate IN (rdfs:label, obo:IAO_0000115))\n        }\n    } UNION {\n        ?subject ?predicate ?object .\n        VALUES ?predicate { owl:equivalentClass owl:equivalentProperty }\n        FILTER (STRSTARTS(STR(?subject), \"https://w3id.org/hisqu/dmw/\") && !STRSTARTS(STR(?object), \"https://w3id.org/hisqu/dmw/\"))\n        FILTER NOT EXISTS { ?subject owl:deprecated true ; <http://purl.org/dc/terms/isReplacedBy> ?object }\n    }\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "\"split\"",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111>"
+          ],
+          [
+            "\"tag\"",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333>"
+          ]
+        ],
+        "variables": ["key", "definition", "pinned"]
+      },
+      "id": "01a18132-adb8-7616-8db8-d2c2823811f6",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-07: What does each workflow step of \"Tag place names\" place, and what does that definition pin?"
+      },
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX p-plan: <http://purl.org/net/p-plan#>\nPREFIX schema: <https://schema.org/>\nSELECT ?key ?definition ?pinned WHERE {\n    ?plan a dmwp:Workflow ; schema:name \"Tag place names\" .\n    ?step p-plan:isStepOfPlan ?plan ; dmwp:key ?key ; dmwp:usesDefinition ?definition .\n    ?definition dmwp:pins ?pinned .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note>",
+            "<http://www.w3.org/2001/XMLSchema#string>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold>",
+            "<http://www.w3.org/2001/XMLSchema#decimal>"
+          ]
+        ],
+        "variables": ["input", "type"]
+      },
+      "id": "01a18132-adb9-7172-a21b-d6a32ac50170",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-08: Which inputs take plain values, and as which XML Schema datatype?"
+      },
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX wfdesc: <http://purl.org/wf4ever/wfdesc#>\nSELECT ?input ?type WHERE {\n    ?owner wfdesc:hasInput ?input .\n    ?input dmwp:typeAlternative/dmwp:valueType ?type .\n    <https://w3id.org/hisqu/dmw/process> dmwp:literalType ?type .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["parameter", "type"]
+      },
+      "id": "01a18132-adb9-7172-a21b-d6a4754be87e",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-09: Which value types can't hold a value: neither a data class with exactly one most specific base type nor a listed literal type?"
+      },
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?parameter ?type WHERE {\n    ?parameter dmwp:valueType ?type .\n    FILTER NOT EXISTS { <https://w3id.org/hisqu/dmw/process> dmwp:literalType ?type }\n    FILTER (NOT EXISTS { ?type rdfs:subClassOf* ?base . ?base a dmwp:BaseType }\n        || EXISTS {\n            ?type rdfs:subClassOf* ?b1 . ?type rdfs:subClassOf* ?b2 .\n            ?b1 a dmwp:BaseType . ?b2 a dmwp:BaseType . FILTER (?b1 != ?b2)\n            FILTER NOT EXISTS { ?b1 rdfs:subClassOf* ?b2 }\n            FILTER NOT EXISTS { ?b2 rdfs:subClassOf* ?b1 } })\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["term"]
+      },
+      "id": "01a18132-adba-72cb-a536-3409142c9b10",
+      "inference": "none",
+      "question": {"en": "CQ-10: Which deprecated terms does the written graph use?"},
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX owl: <http://www.w3.org/2002/07/owl#>\nSELECT DISTINCT ?term WHERE {\n    { ?s ?term ?o } UNION { ?s a ?term } UNION { ?s ?p ?term }\n    ?term owl:deprecated true .\n    FILTER (STRSTARTS(STR(?term), \"https://w3id.org/hisqu/dmw/process#\"))\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>",
+            "<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/steps/tag/runs/5>",
+            "\"tag\""
+          ]
+        ],
+        "variables": ["run", "plan", "stepRun", "key"]
+      },
+      "id": "01a18132-adbb-7773-8b3c-e6aa2a284313",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-11: Which step runs of which run correspond to which workflow step, and which plan did the run follow?"
+      },
+      "result": {
+        "solution_count": 1,
+        "status": "pass",
+        "summary": "Gave exactly the 1 expected solution."
+      },
+      "sparql": "PREFIX dcterms: <http://purl.org/dc/terms/>\nPREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX p-plan: <http://purl.org/net/p-plan#>\nSELECT ?run ?plan ?stepRun ?key WHERE {\n    ?stepRun a p-plan:Activity ; dcterms:isPartOf ?run ;\n        p-plan:correspondsToStep ?step .\n    ?step p-plan:isStepOfPlan ?plan ; dmwp:key ?key .\n    ?plan a dmwp:Workflow .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035>",
+            "<https://w3id.org/hisqu/dmw/process#Deprecated>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57>",
+            "<https://w3id.org/hisqu/dmw/process#Draft>",
+            null
+          ]
+        ],
+        "variables": ["item", "state", "replacement"]
+      },
+      "id": "01a18132-adbc-7320-a55b-4008533f8e83",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-13: Which items are not active, read through schema:creativeWorkStatus, and what replaces them?"
+      },
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dcterms: <http://purl.org/dc/terms/>\nPREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX schema: <https://schema.org/>\nSELECT ?item ?state ?replacement WHERE {\n    ?item a dmwp:Item ; schema:creativeWorkStatus ?state .\n    FILTER (?state != dmwp:Active)\n    OPTIONAL { ?item dcterms:isReplacedBy ?replacement }\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["bindings", "role"]
+      },
+      "id": "01a18132-adbd-7242-93de-73fb0151b7de",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-14: Which roles, read by a step of a Workflow the project binds, does the project leave unfilled?"
+      },
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?bindings ?role WHERE {\n    ?bindings a dmwp:Bindings ; dmwp:bindsWorkflow ?workflowItem .\n    ?workflow dmwp:versionOf ?workflowItem ; dmwp:reliesOn ?definition .\n    ?definition dmwp:binds/dmwp:bindsRole ?role .\n    FILTER NOT EXISTS { ?bindings dmwp:binds ?filled . ?filled dmwp:bindsRole ?role ; dmwp:bindsFiller ?item }\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>"
+          ]
+        ],
+        "variables": ["version"]
+      },
+      "id": "01a25fb9-5b98-7228-9512-afb11cb6716e",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-15: Which versions of the Workflow \"Tag place names\" does the graph hold, asked from its item in PAV's and DCAT's words?"
+      },
+      "result": {
+        "solution_count": 1,
+        "status": "pass",
+        "summary": "Gave exactly the 1 expected solution."
+      },
+      "sparql": "PREFIX dcat: <http://www.w3.org/ns/dcat#>\nPREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX pav: <http://purl.org/pav/>\nPREFIX schema: <https://schema.org/>\nSELECT ?version WHERE {\n    ?named a dmwp:Workflow ; schema:name \"Tag place names\" ; dmwp:versionOf ?item .\n    ?item pav:hasVersion ?version ; dcat:hasVersion ?version .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places/types/1>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag>"
+          ]
+        ],
+        "variables": ["part"]
+      },
+      "id": "01a25fb9-5b98-7228-9512-afb209dc3afa",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-16: What does the Workflow \"Tag place names\" consist of, at any depth?"
+      },
+      "result": {
+        "solution_count": 4,
+        "status": "pass",
+        "summary": "Gave exactly the 4 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX schema: <https://schema.org/>\nSELECT ?part WHERE {\n    ?workflow a dmwp:Workflow ; schema:name \"Tag place names\" ; dmwp:hasPart ?part .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7>"
+          ],
+          [
+            "<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2>"
+          ]
+        ],
+        "variables": ["module", "item"]
+      },
+      "id": "01a25fb9-5b98-7228-9512-afb3e7425c37",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-17: Which items is each module made of?"},
+      "result": {
+        "solution_count": 9,
+        "status": "pass",
+        "summary": "Gave exactly the 9 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?module ?item WHERE {\n    ?item a dmwp:Item ; dmwp:isPartOf ?module .\n    ?module a dmwp:Module .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          ["\"split\""],
+          ["\"tag\""]
+        ],
+        "variables": ["key"]
+      },
+      "id": "01a25fb9-5b99-7530-806f-03ffa84c5948",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-18: Which workflow steps does \"Tag place names\" have, asked from the Workflow?"
+      },
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX schema: <https://schema.org/>\nSELECT ?key WHERE {\n    ?workflow a dmwp:Workflow ; schema:name \"Tag place names\" ; dmwp:hasStep ?step .\n    ?step dmwp:key ?key .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          ["\"Split the scan into letters\""],
+          ["\"Tag place names\""]
+        ],
+        "variables": ["name"]
+      },
+      "id": "01a25fd5-afcb-7206-96e5-562ac1fb0ce7",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-19: What does the Workflow \"Tag place names\" use directly?"},
+      "result": {
+        "solution_count": 2,
+        "status": "pass",
+        "summary": "Gave exactly the 2 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX schema: <https://schema.org/>\nSELECT ?name WHERE {\n    ?workflow a dmwp:Workflow ; schema:name \"Tag place names\" ; dmwp:usesDirectly ?used .\n    ?used schema:name ?name .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          ["\"Mark place names\""],
+          ["\"Split the scan into letters\""],
+          ["\"Tag place names\""],
+          ["\"split_letters\""]
+        ],
+        "variables": ["name"]
+      },
+      "id": "01a25fd5-afcc-7692-a936-0c473b5e6b2e",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-20: What does the Workflow \"Tag place names\" rely on in the end?"},
+      "result": {
+        "solution_count": 4,
+        "status": "pass",
+        "summary": "Gave exactly the 4 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX schema: <https://schema.org/>\nSELECT ?name WHERE {\n    ?workflow a dmwp:Workflow ; schema:name \"Tag place names\" ; dmwp:reliesOn ?needed .\n    ?needed schema:name ?name .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/roles/place_glossary>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7>"
+          ]
+        ],
+        "variables": ["slot", "filler"]
+      },
+      "id": "01a25fd5-afcd-7769-9646-c4f6977d9433",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-21: Which slot does each binding fill, and with what?"},
+      "result": {
+        "solution_count": 1,
+        "status": "pass",
+        "summary": "Gave exactly the 1 expected solution."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?slot ?filler WHERE {\n    ?binding dmwp:bindsSlot ?slot ; dmwp:bindsFiller ?filler .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["step", "key"]
+      },
+      "id": "01a25fff-3b6a-722a-8f53-c5af70f8b97e",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-22: Which options does each person step that asks for a choice offer?"
+      },
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?step ?key WHERE {\n    ?step dmwp:offersOption ?option .\n    ?option dmwp:key ?key .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/inputs/scan>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/inputs/scan>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/bindings/glossary>",
+            "<https://dmw.example.org/roles/place_glossary>"
+          ],
+          [
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2/versions/7777777777777777777777777777777777777777/bindings/place_glossary>",
+            "<https://dmw.example.org/roles/place_glossary>"
+          ]
+        ],
+        "variables": ["source", "slot"]
+      },
+      "id": "01a25fff-3b6a-722a-8f53-c5b0c8129dd5",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-23: Which slot does each binding or Workflow input fill?"},
+      "result": {
+        "solution_count": 4,
+        "status": "pass",
+        "summary": "Gave exactly the 4 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?source ?slot WHERE {\n    ?source dmwp:bindsSlot ?slot .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["step", "output"]
+      },
+      "id": "01a25fff-3b6a-722a-8f53-c5b1279cf23a",
+      "inference": "owl_2_rl",
+      "question": {"en": "CQ-24: Which output does each tool step propose for review?"},
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?step ?output WHERE {\n    ?step dmwp:proposesParameter ?output .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["version", "module", "digest"]
+      },
+      "id": "01a25fff-3b6b-746e-88be-16278e8d4561",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-25: Which ontology modules, shapes graphs, questions, examples and derivation rules does the graph describe, in which module, with which file digest?"
+      },
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nSELECT ?version ?module ?digest WHERE {\n    ?version dmwp:fileDigest ?digest ; dmwp:versionOf ?item .\n    ?item dmwp:isPartOf ?module .\n    ?module a dmwp:Module .\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [],
+        "variables": ["binding", "input", "source"]
+      },
+      "id": "01a26071-f80b-708d-ae51-69da8478e106",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-26: Which inputs does each definition binding wire, and from which output?"
+      },
+      "result": {
+        "solution_count": 0,
+        "status": "pass",
+        "summary": "Gave exactly the 0 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX wfdesc: <http://purl.org/wf4ever/wfdesc#>\nSELECT ?binding ?input ?source WHERE {\n    ?step dmwp:hasDefinitionBinding ?binding .\n    ?binding dmwp:hasBindingInput ?input .\n    OPTIONAL { ?link wfdesc:hasSink ?input ; wfdesc:hasSource ?source . }\n}\n"
+    },
+    {
+      "expected": {
+        "kind": "solutions",
+        "rows": [
+          [
+            "<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>"
+          ],
+          [
+            "<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444>"
+          ],
+          [
+            "<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944>",
+            "<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333>"
+          ]
+        ],
+        "variables": ["activity", "version"]
+      },
+      "id": "01a261aa-c426-73bd-9d7a-902fa303cad8",
+      "inference": "owl_2_rl",
+      "question": {
+        "en": "CQ-27: Which executed process item versions were not covered by an approval or merge before the run started?"
+      },
+      "result": {
+        "solution_count": 3,
+        "status": "pass",
+        "summary": "Gave exactly the 3 expected solutions."
+      },
+      "sparql": "PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nSELECT DISTINCT ?activity ?version WHERE {\n    ?activity a prov:Activity ;\n        prov:startedAtTime ?started ;\n        prov:used ?version .\n    ?version a dmwp:ItemVersion .\n    FILTER NOT EXISTS { ?activity a dmwp:ReviewDecision . }\n    FILTER NOT EXISTS {\n        ?decision dmwp:coversVersion ?version ;\n            prov:endedAtTime ?decided .\n        { ?decision a dmwp:Approval } UNION { ?decision a dmwp:Merge }\n        FILTER (?decided <= ?started)\n    }\n}\n"
+    }
+  ],
+  "version": "2.0.0",
+  "version_iri": "https://w3id.org/hisqu/dmw/process/2.0.0"
+}

@@ -1,0 +1,9 @@
+# PCQ-2: Which steps can change the ontology?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT DISTINCT ?step WHERE {
+  ?step dmwp:proposes dmwp:OntologyModule .
+}
