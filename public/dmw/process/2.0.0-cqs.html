@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DMW process ontology 2.0.0: competency questions</title>
+</head>
+<body>
+<h1>DMW process ontology 2.0.0: competency questions</h1>
+<p>Release <a href="https://w3id.org/hisqu/dmw/process/2.0.0">https://w3id.org/hisqu/dmw/process/2.0.0</a>, checked by dmw-embedded-checks/2 (reasoning owl_2_rl; SHACL engine pyshacl_oxigraph; pyshacl 0.40.1, reasonable 0.4.4, pyoxigraph 0.5.12, rdflib 7.6.0).</p>
+<section id="01a18132-adb5-741a-96a3-f58516061375">
+<h2>CQ-01: Is any step definition, tool or other item version typed p-plan:Step, as stated or as the OWL 2 RL closure with the DMW process ontology infers? The closure holds no P-Plan axioms, so a step&#x27;s properties on an item version do not make it a p-plan:Step here: process shape PS-16 reports those.</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave the expected answer.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
+ASK { ?version a dmwp:ItemVersion , p-plan:Step }
+</pre>
+<h3>Expected</h3>
+<pre>{&quot;kind&quot;: &quot;boolean&quot;, &quot;value&quot;: false}</pre>
+</section>
+<section id="01a18132-adb6-726d-a40f-69f9ac2563bb">
+<h2>CQ-04: Which Workflow-level parameters are Bioschemas FormalParameters, and in which direction?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 4 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX bioschemas: &lt;https://bioschemas.org/terms/&gt;
+PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX wfdesc: &lt;http://purl.org/wf4ever/wfdesc#&gt;
+SELECT ?workflow ?direction ?parameter WHERE {
+    ?workflow a dmwp:Workflow ; ?direction ?parameter .
+    VALUES ?direction { wfdesc:hasInput wfdesc:hasOutput }
+    ?parameter a bioschemas:FormalParameter .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222&gt;&quot;,
+      &quot;&lt;http://purl.org/wf4ever/wfdesc#hasInput&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222&gt;&quot;,
+      &quot;&lt;http://purl.org/wf4ever/wfdesc#hasOutput&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111&gt;&quot;,
+      &quot;&lt;http://purl.org/wf4ever/wfdesc#hasInput&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111&gt;&quot;,
+      &quot;&lt;http://purl.org/wf4ever/wfdesc#hasOutput&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;workflow&quot;, &quot;direction&quot;, &quot;parameter&quot;]
+}</pre>
+</section>
+<section id="01a18132-adb7-7539-9af6-cef33fade40f">
+<h2>CQ-05: Which terms of DMW&#x27;s ontologies are deprecated, what replaces them, and is the replacement an equivalence?</h2>
+<p class="status pass">Result: pass (inference: none)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
+SELECT ?term ?replacement ?equivalent WHERE {
+    ?term owl:deprecated true ; dcterms:isReplacedBy ?replacement .
+    FILTER (STRSTARTS(STR(?term), &quot;https://w3id.org/hisqu/dmw/&quot;))
+    BIND (EXISTS { ?term owl:equivalentClass|owl:equivalentProperty ?replacement } AS ?equivalent)
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#modelUse&gt;&quot;,
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#hasModelUse&gt;&quot;,
+      &quot;\&quot;false\&quot;^^&lt;http://www.w3.org/2001/XMLSchema#boolean&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#selectorKind&gt;&quot;,
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#hasSelectorKind&gt;&quot;,
+      &quot;\&quot;false\&quot;^^&lt;http://www.w3.org/2001/XMLSchema#boolean&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;term&quot;, &quot;replacement&quot;, &quot;equivalent&quot;]
+}</pre>
+</section>
+<section id="01a18132-adb8-7616-8db8-d2c167d891cd">
+<h2>CQ-06: Does any statement in the file redefine a standard term?</h2>
+<p class="status pass">Result: pass (inference: none)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX obo: &lt;http://purl.obolibrary.org/obo/&gt;
+PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
+PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+SELECT ?subject ?predicate ?object WHERE {
+    {
+        ?subject ?predicate ?object .
+        { ?subject a ?declared } UNION { GRAPH &lt;urn:dmw:check-run:held&gt; { ?subject a ?declared } }
+        FILTER (?declared IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty, rdfs:Datatype))
+        FILTER (isIRI(?subject) &amp;&amp; !STRSTARTS(STR(?subject), &quot;https://w3id.org/hisqu/dmw/&quot;))
+        FILTER NOT EXISTS { ?subject a dmwp:Item }
+        FILTER (?predicate != rdf:type
+            || ?object NOT IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty, rdfs:Datatype))
+        FILTER NOT EXISTS {
+            ?ontology dmwp:literalType ?subject .
+            FILTER (?predicate IN (rdfs:label, obo:IAO_0000115))
+        }
+    } UNION {
+        ?subject ?predicate ?object .
+        VALUES ?predicate { owl:equivalentClass owl:equivalentProperty }
+        FILTER (STRSTARTS(STR(?subject), &quot;https://w3id.org/hisqu/dmw/&quot;) &amp;&amp; !STRSTARTS(STR(?object), &quot;https://w3id.org/hisqu/dmw/&quot;))
+        FILTER NOT EXISTS { ?subject owl:deprecated true ; &lt;http://purl.org/dc/terms/isReplacedBy&gt; ?object }
+    }
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;subject&quot;, &quot;predicate&quot;, &quot;object&quot;]
+}</pre>
+</section>
+<section id="01a18132-adb8-7616-8db8-d2c2823811f6">
+<h2>CQ-07: What does each workflow step of &quot;Tag place names&quot; place, and what does that definition pin?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?key ?definition ?pinned WHERE {
+    ?plan a dmwp:Workflow ; schema:name &quot;Tag place names&quot; .
+    ?step p-plan:isStepOfPlan ?plan ; dmwp:key ?key ; dmwp:usesDefinition ?definition .
+    ?definition dmwp:pins ?pinned .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;\&quot;split\&quot;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111&gt;&quot;
+    ],
+    [
+      &quot;\&quot;tag\&quot;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;key&quot;, &quot;definition&quot;, &quot;pinned&quot;]
+}</pre>
+</section>
+<section id="01a18132-adb9-7172-a21b-d6a32ac50170">
+<h2>CQ-08: Which inputs take plain values, and as which XML Schema datatype?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX wfdesc: &lt;http://purl.org/wf4ever/wfdesc#&gt;
+SELECT ?input ?type WHERE {
+    ?owner wfdesc:hasInput ?input .
+    ?input dmwp:typeAlternative/dmwp:valueType ?type .
+    &lt;https://w3id.org/hisqu/dmw/process&gt; dmwp:literalType ?type .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note&gt;&quot;,
+      &quot;&lt;http://www.w3.org/2001/XMLSchema#string&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold&gt;&quot;,
+      &quot;&lt;http://www.w3.org/2001/XMLSchema#decimal&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;input&quot;, &quot;type&quot;]
+}</pre>
+</section>
+<section id="01a18132-adb9-7172-a21b-d6a4754be87e">
+<h2>CQ-09: Which value types can&#x27;t hold a value: neither a data class with exactly one most specific base type nor a listed literal type?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+SELECT DISTINCT ?parameter ?type WHERE {
+    ?parameter dmwp:valueType ?type .
+    FILTER NOT EXISTS { &lt;https://w3id.org/hisqu/dmw/process&gt; dmwp:literalType ?type }
+    FILTER (NOT EXISTS { ?type rdfs:subClassOf* ?base . ?base a dmwp:BaseType }
+        || EXISTS {
+            ?type rdfs:subClassOf* ?b1 . ?type rdfs:subClassOf* ?b2 .
+            ?b1 a dmwp:BaseType . ?b2 a dmwp:BaseType . FILTER (?b1 != ?b2)
+            FILTER NOT EXISTS { ?b1 rdfs:subClassOf* ?b2 }
+            FILTER NOT EXISTS { ?b2 rdfs:subClassOf* ?b1 } })
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;parameter&quot;, &quot;type&quot;]
+}</pre>
+</section>
+<section id="01a18132-adba-72cb-a536-3409142c9b10">
+<h2>CQ-10: Which deprecated terms does the written graph use?</h2>
+<p class="status pass">Result: pass (inference: none)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX owl: &lt;http://www.w3.org/2002/07/owl#&gt;
+SELECT DISTINCT ?term WHERE {
+    { ?s ?term ?o } UNION { ?s a ?term } UNION { ?s ?p ?term }
+    ?term owl:deprecated true .
+    FILTER (STRSTARTS(STR(?term), &quot;https://w3id.org/hisqu/dmw/process#&quot;))
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;term&quot;]
+}</pre>
+</section>
+<section id="01a18132-adbb-7773-8b3c-e6aa2a284313">
+<h2>CQ-11: Which step runs of which run correspond to which workflow step, and which plan did the run follow?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 1 expected solution.</p>
+<h3>Query</h3>
+<pre>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX p-plan: &lt;http://purl.org/net/p-plan#&gt;
+SELECT ?run ?plan ?stepRun ?key WHERE {
+    ?stepRun a p-plan:Activity ; dcterms:isPartOf ?run ;
+        p-plan:correspondsToStep ?step .
+    ?step p-plan:isStepOfPlan ?plan ; dmwp:key ?key .
+    ?plan a dmwp:Workflow .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/steps/tag/runs/5&gt;&quot;,
+      &quot;\&quot;tag\&quot;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;run&quot;, &quot;plan&quot;, &quot;stepRun&quot;, &quot;key&quot;]
+}</pre>
+</section>
+<section id="01a18132-adbc-7320-a55b-4008533f8e83">
+<h2>CQ-13: Which items are not active, read through schema:creativeWorkStatus, and what replaces them?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
+PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?item ?state ?replacement WHERE {
+    ?item a dmwp:Item ; schema:creativeWorkStatus ?state .
+    FILTER (?state != dmwp:Active)
+    OPTIONAL { ?item dcterms:isReplacedBy ?replacement }
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035&gt;&quot;,
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#Deprecated&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57&gt;&quot;,
+      &quot;&lt;https://w3id.org/hisqu/dmw/process#Draft&gt;&quot;,
+      null
+    ]
+  ],
+  &quot;variables&quot;: [&quot;item&quot;, &quot;state&quot;, &quot;replacement&quot;]
+}</pre>
+</section>
+<section id="01a18132-adbd-7242-93de-73fb0151b7de">
+<h2>CQ-14: Which roles, read by a step of a Workflow the project binds, does the project leave unfilled?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?bindings ?role WHERE {
+    ?bindings a dmwp:Bindings ; dmwp:bindsWorkflow ?workflowItem .
+    ?workflow dmwp:versionOf ?workflowItem ; dmwp:reliesOn ?definition .
+    ?definition dmwp:binds/dmwp:bindsRole ?role .
+    FILTER NOT EXISTS { ?bindings dmwp:binds ?filled . ?filled dmwp:bindsRole ?role ; dmwp:bindsFiller ?item }
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;bindings&quot;, &quot;role&quot;]
+}</pre>
+</section>
+<section id="01a25fb9-5b98-7228-9512-afb11cb6716e">
+<h2>CQ-15: Which versions of the Workflow &quot;Tag place names&quot; does the graph hold, asked from its item in PAV&#x27;s and DCAT&#x27;s words?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 1 expected solution.</p>
+<h3>Query</h3>
+<pre>PREFIX dcat: &lt;http://www.w3.org/ns/dcat#&gt;
+PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX pav: &lt;http://purl.org/pav/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?version WHERE {
+    ?named a dmwp:Workflow ; schema:name &quot;Tag place names&quot; ; dmwp:versionOf ?item .
+    ?item pav:hasVersion ?version ; dcat:hasVersion ?version .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;version&quot;]
+}</pre>
+</section>
+<section id="01a25fb9-5b98-7228-9512-afb209dc3afa">
+<h2>CQ-16: What does the Workflow &quot;Tag place names&quot; consist of, at any depth?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 4 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?part WHERE {
+    ?workflow a dmwp:Workflow ; schema:name &quot;Tag place names&quot; ; dmwp:hasPart ?part .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places/types/1&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;part&quot;]
+}</pre>
+</section>
+<section id="01a25fb9-5b98-7228-9512-afb3e7425c37">
+<h2>CQ-17: Which items is each module made of?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 9 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?module ?item WHERE {
+    ?item a dmwp:Item ; dmwp:isPartOf ?module .
+    ?module a dmwp:Module .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;module&quot;, &quot;item&quot;]
+}</pre>
+</section>
+<section id="01a25fb9-5b99-7530-806f-03ffa84c5948">
+<h2>CQ-18: Which workflow steps does &quot;Tag place names&quot; have, asked from the Workflow?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?key WHERE {
+    ?workflow a dmwp:Workflow ; schema:name &quot;Tag place names&quot; ; dmwp:hasStep ?step .
+    ?step dmwp:key ?key .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [&quot;\&quot;split\&quot;&quot;],
+    [&quot;\&quot;tag\&quot;&quot;]
+  ],
+  &quot;variables&quot;: [&quot;key&quot;]
+}</pre>
+</section>
+<section id="01a25fd5-afcb-7206-96e5-562ac1fb0ce7">
+<h2>CQ-19: What does the Workflow &quot;Tag place names&quot; use directly?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 2 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?name WHERE {
+    ?workflow a dmwp:Workflow ; schema:name &quot;Tag place names&quot; ; dmwp:usesDirectly ?used .
+    ?used schema:name ?name .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [&quot;\&quot;Split the scan into letters\&quot;&quot;],
+    [&quot;\&quot;Tag place names\&quot;&quot;]
+  ],
+  &quot;variables&quot;: [&quot;name&quot;]
+}</pre>
+</section>
+<section id="01a25fd5-afcc-7692-a936-0c473b5e6b2e">
+<h2>CQ-20: What does the Workflow &quot;Tag place names&quot; rely on in the end?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 4 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+SELECT ?name WHERE {
+    ?workflow a dmwp:Workflow ; schema:name &quot;Tag place names&quot; ; dmwp:reliesOn ?needed .
+    ?needed schema:name ?name .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [&quot;\&quot;Mark place names\&quot;&quot;],
+    [&quot;\&quot;Split the scan into letters\&quot;&quot;],
+    [&quot;\&quot;Tag place names\&quot;&quot;],
+    [&quot;\&quot;split_letters\&quot;&quot;]
+  ],
+  &quot;variables&quot;: [&quot;name&quot;]
+}</pre>
+</section>
+<section id="01a25fd5-afcd-7769-9646-c4f6977d9433">
+<h2>CQ-21: Which slot does each binding fill, and with what?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 1 expected solution.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?slot ?filler WHERE {
+    ?binding dmwp:bindsSlot ?slot ; dmwp:bindsFiller ?filler .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/roles/place_glossary&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;slot&quot;, &quot;filler&quot;]
+}</pre>
+</section>
+<section id="01a25fff-3b6a-722a-8f53-c5af70f8b97e">
+<h2>CQ-22: Which options does each person step that asks for a choice offer?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?step ?key WHERE {
+    ?step dmwp:offersOption ?option .
+    ?option dmwp:key ?key .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;step&quot;, &quot;key&quot;]
+}</pre>
+</section>
+<section id="01a25fff-3b6a-722a-8f53-c5b0c8129dd5">
+<h2>CQ-23: Which slot does each binding or Workflow input fill?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 4 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?source ?slot WHERE {
+    ?source dmwp:bindsSlot ?slot .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/inputs/scan&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/inputs/scan&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/bindings/glossary&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/roles/place_glossary&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2/versions/7777777777777777777777777777777777777777/bindings/place_glossary&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/roles/place_glossary&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;source&quot;, &quot;slot&quot;]
+}</pre>
+</section>
+<section id="01a25fff-3b6a-722a-8f53-c5b1279cf23a">
+<h2>CQ-24: Which output does each tool step propose for review?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?step ?output WHERE {
+    ?step dmwp:proposesParameter ?output .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;step&quot;, &quot;output&quot;]
+}</pre>
+</section>
+<section id="01a25fff-3b6b-746e-88be-16278e8d4561">
+<h2>CQ-25: Which ontology modules, shapes graphs, questions, examples and derivation rules does the graph describe, in which module, with which file digest?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+SELECT ?version ?module ?digest WHERE {
+    ?version dmwp:fileDigest ?digest ; dmwp:versionOf ?item .
+    ?item dmwp:isPartOf ?module .
+    ?module a dmwp:Module .
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;version&quot;, &quot;module&quot;, &quot;digest&quot;]
+}</pre>
+</section>
+<section id="01a26071-f80b-708d-ae51-69da8478e106">
+<h2>CQ-26: Which inputs does each definition binding wire, and from which output?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 0 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX wfdesc: &lt;http://purl.org/wf4ever/wfdesc#&gt;
+SELECT ?binding ?input ?source WHERE {
+    ?step dmwp:hasDefinitionBinding ?binding .
+    ?binding dmwp:hasBindingInput ?input .
+    OPTIONAL { ?link wfdesc:hasSink ?input ; wfdesc:hasSource ?source . }
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [],
+  &quot;variables&quot;: [&quot;binding&quot;, &quot;input&quot;, &quot;source&quot;]
+}</pre>
+</section>
+<section id="01a261aa-c426-73bd-9d7a-902fa303cad8">
+<h2>CQ-27: Which executed process item versions were not covered by an approval or merge before the run started?</h2>
+<p class="status pass">Result: pass (inference: owl_2_rl)</p>
+<p>Gave exactly the 3 expected solutions.</p>
+<h3>Query</h3>
+<pre>PREFIX dmwp: &lt;https://w3id.org/hisqu/dmw/process#&gt;
+PREFIX prov: &lt;http://www.w3.org/ns/prov#&gt;
+SELECT DISTINCT ?activity ?version WHERE {
+    ?activity a prov:Activity ;
+        prov:startedAtTime ?started ;
+        prov:used ?version .
+    ?version a dmwp:ItemVersion .
+    FILTER NOT EXISTS { ?activity a dmwp:ReviewDecision . }
+    FILTER NOT EXISTS {
+        ?decision dmwp:coversVersion ?version ;
+            prov:endedAtTime ?decided .
+        { ?decision a dmwp:Approval } UNION { ?decision a dmwp:Merge }
+        FILTER (?decided &lt;= ?started)
+    }
+}
+</pre>
+<h3>Expected</h3>
+<pre>{
+  &quot;kind&quot;: &quot;solutions&quot;,
+  &quot;rows&quot;: [
+    [
+      &quot;&lt;https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444&gt;&quot;
+    ],
+    [
+      &quot;&lt;https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944&gt;&quot;,
+      &quot;&lt;https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333&gt;&quot;
+    ]
+  ],
+  &quot;variables&quot;: [&quot;activity&quot;, &quot;version&quot;]
+}</pre>
+</section>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# PCQ-10: Which items are a more specific kind of another item?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?general ?item WHERE {
+  ?item a dmwp:Item ;
+    rdfs:subClassOf ?general .
+  ?general a dmwp:Item .
+  FILTER(?item != ?general)
+}

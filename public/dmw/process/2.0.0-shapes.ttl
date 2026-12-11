@@ -1,0 +1,348 @@
+# The union of these shapes items:
+# - DMW ontology development shapes
+# - DMW ontology quality shapes
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dmwp: <https://w3id.org/hisqu/dmw/process#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix vs: <https://w3id.org/hisqu/dmw/process/vocab-shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+vs:Prefixes a owl:Ontology ;
+    sh:declare [
+        sh:namespace "https://w3id.org/hisqu/dmw/process#"^^xsd:anyURI ;
+        sh:prefix "dmwp"
+    ] , [
+        sh:namespace "http://purl.org/vocab/vann/"^^xsd:anyURI ;
+        sh:prefix "vann"
+    ] , [
+        sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+        sh:prefix "skos"
+    ] , [
+        sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ;
+        sh:prefix "owl"
+    ] , [
+        sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+        sh:prefix "rdfs"
+    ] , [
+        sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+        sh:prefix "dcterms"
+    ] , [
+        sh:namespace "http://purl.obolibrary.org/obo/"^^xsd:anyURI ;
+        sh:prefix "obo"
+    ] , [
+        sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+        sh:prefix "rdf"
+    ] , [
+        sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+        sh:prefix "xsd"
+    ] .
+
+vs:QualityPrefixes a owl:Ontology ;
+    sh:declare [
+        sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+        sh:prefix "rdfs"
+    ] , [
+        sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+        sh:prefix "rdf"
+    ] , [
+        sh:namespace "http://purl.obolibrary.org/obo/"^^xsd:anyURI ;
+        sh:prefix "obo"
+    ] , [
+        sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+        sh:prefix "skos"
+    ] , [
+        sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ;
+        sh:prefix "owl"
+    ] , [
+        sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+        sh:prefix "dcterms"
+    ] .
+
+vs:VS-01-LabelsEnDe a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-01: every local term has exactly one rdfs:label in English and one in German." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                { BIND (\"en\" AS ?lang) } UNION { BIND (\"de\" AS ?lang) }\n                FILTER (NOT EXISTS { $this rdfs:label ?l . FILTER (LANG(?l) = ?lang) }\n                    || EXISTS { $this rdfs:label ?a , ?b . FILTER (LANG(?a) = ?lang && LANG(?b) = ?lang && STR(?a) != STR(?b)) })\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty .
+
+vs:VS-02-DefinitionsEnDe a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-02: every local term has an obo:IAO_0000115 definition in English and in German." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                { BIND (\"en\" AS ?lang) } UNION { BIND (\"de\" AS ?lang) }\n                FILTER NOT EXISTS { $this obo:IAO_0000115 ?d . FILTER (LANG(?d) = ?lang) }\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty .
+
+vs:VS-03-ExamplesEnDe a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-03: every local term has an obo:IAO_0000112 usage example in English and in German." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                { BIND (\"en\" AS ?lang) } UNION { BIND (\"de\" AS ?lang) }\n                FILTER NOT EXISTS { $this obo:IAO_0000112 ?e . FILTER (LANG(?e) = ?lang) }\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty .
+
+vs:VS-04-DefinedBy a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-04: every local term is rdfs:isDefinedBy its ontology or one module of it (dcterms:isPartOf the ontology)." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS {\n                    $this rdfs:isDefinedBy ?part .\n                    OPTIONAL { ?part dcterms:isPartOf ?whole }\n                    FILTER (STR(COALESCE(?whole, ?part)) = STRBEFORE(STR($this), \"#\"))\n                }\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty .
+
+vs:VS-05-DeprecatedHasReplacement a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-05: every deprecated term has exactly one dcterms:isReplacedBy that is not itself deprecated, and an editorial note in English and German." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this owl:deprecated true .\n                FILTER (NOT EXISTS { $this dcterms:isReplacedBy ?r }\n                    || EXISTS { $this dcterms:isReplacedBy ?r1 , ?r2 . FILTER (?r1 != ?r2) }\n                    || EXISTS { $this dcterms:isReplacedBy ?r3 . ?r3 owl:deprecated true }\n                    || NOT EXISTS { $this skos:editorialNote ?en . FILTER (LANG(?en) = \"en\") }\n                    || NOT EXISTS { $this skos:editorialNote ?de . FILTER (LANG(?de) = \"de\") })\n            }"
+    ] ;
+    sh:targetSubjectsOf owl:deprecated .
+
+vs:VS-06-ReplacementResolves a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-06: a replacement is a declared term or a literal type the process ontology lists." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this owl:deprecated true ; dcterms:isReplacedBy ?value .\n                FILTER NOT EXISTS { ?value rdfs:isDefinedBy ?anywhere }\n                FILTER NOT EXISTS { <https://w3id.org/hisqu/dmw/process> dmwp:literalType ?value }\n            }"
+    ] ;
+    sh:targetSubjectsOf dcterms:isReplacedBy .
+
+vs:VS-07-EquivalenceOnlyForRenames a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-07: a local term is equivalent to another term only as a deprecated pure rename." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                { $this owl:equivalentClass ?value } UNION { $this owl:equivalentProperty ?value }\n                FILTER ($this != ?value)\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                FILTER NOT EXISTS { ?value owl:deprecated true ; dcterms:isReplacedBy $this }\n            }"
+    ] ;
+    sh:targetSubjectsOf owl:equivalentClass , owl:equivalentProperty .
+
+vs:VS-08-DomainAndRange a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-08: every current object or datatype property has an rdfs:domain and an rdfs:range, or a scope note that says why not (\"No rdfs:domain\", \"No rdfs:range\") anywhere in it." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                { BIND (rdfs:domain AS ?axiom) BIND (\"No rdfs:domain\" AS ?reason) } UNION { BIND (rdfs:range AS ?axiom) BIND (\"No rdfs:range\" AS ?reason) }\n                FILTER NOT EXISTS { $this ?axiom ?x . FILTER (?x != owl:Thing && ?x != rdfs:Resource && ?x != rdfs:Literal) }\n                FILTER NOT EXISTS { $this skos:scopeNote ?note . FILTER (LANG(?note) = \"en\" && CONTAINS(?note, ?reason)) }\n            }"
+    ] ;
+    sh:targetClass owl:DatatypeProperty , owl:ObjectProperty .
+
+vs:VS-09-NoClassRange a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-09: no local property has rdfs:range or rdfs:domain owl:Class or rdfs:Class (OWL Full)." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this rdfs:range|rdfs:domain ?c . FILTER (?c IN (owl:Class, rdfs:Class))\n            }"
+    ] ;
+    sh:targetSubjectsOf rdfs:domain , rdfs:range .
+
+vs:VS-10-NoFunctionalProperties a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-10: no local property is functional or inverse functional: under OWL 2 RL two values become owl:sameAs instead of an error. SHACL states the counts." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER (true)\n            }"
+    ] ;
+    sh:targetClass owl:FunctionalProperty , owl:InverseFunctionalProperty .
+
+vs:VS-11-OneMostSpecificBase a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-11: every current core data class reaches exactly one most specific base type, so the runtime can hold its values (ADR-0032 D1)." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT DISTINCT $this WHERE {\n                $this rdfs:subClassOf dmwp:Data .\n                FILTER (STRSTARTS(STR($this), STR(dmwp:)) && $this != dmwp:Data)\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                FILTER (NOT EXISTS { $this rdfs:subClassOf* ?any . ?any a dmwp:BaseType }\n                    || EXISTS {\n                        $this rdfs:subClassOf* ?b1 . $this rdfs:subClassOf* ?b2 .\n                        ?b1 a dmwp:BaseType . ?b2 a dmwp:BaseType .\n                        FILTER (?b1 != ?b2)\n                        FILTER NOT EXISTS { ?b1 rdfs:subClassOf* ?b2 }\n                        FILTER NOT EXISTS { ?b2 rdfs:subClassOf* ?b1 } })\n            }"
+    ] ;
+    sh:targetClass owl:Class .
+
+vs:VS-12-BaseTypesAreData a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-12: a base type is a current local class under dmwp:Data." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (!STRSTARTS(STR($this), STR(dmwp:))\n                    || NOT EXISTS { $this rdfs:subClassOf dmwp:Data }\n                    || EXISTS { $this owl:deprecated true })\n            }"
+    ] ;
+    sh:targetClass dmwp:BaseType .
+
+vs:VS-13-LiteralTypesAreXsd a sh:NodeShape ;
+    sh:property [
+        sh:in ( xsd:string xsd:decimal xsd:integer xsd:boolean xsd:dateTime xsd:anyURI ) ;
+        sh:message "VS-13: a literal type is an XML Schema datatype of the OWL 2 datatype map." ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path dmwp:literalType
+    ] ;
+    sh:targetNode <https://w3id.org/hisqu/dmw/process> .
+
+vs:VS-14-UniqueLabels a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-14: no two current local terms share a label in the same language." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this rdfs:label ?l . ?value rdfs:label ?l2 .\n                FILTER (STR(?l) = STR(?l2) && LANG(?l) = LANG(?l2) && $this != ?value)\n                FILTER (STRSTARTS(STR(?value), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR(?value), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                FILTER NOT EXISTS { ?value owl:deprecated true }\n            }"
+    ] ;
+    sh:targetSubjectsOf rdfs:label .
+
+vs:VS-16-ReleaseMetadata a sh:NodeShape ;
+    sh:property [
+        sh:maxCount "1"^^xsd:integer ;
+        sh:path owl:versionIRI
+    ] , [
+        sh:hasValue <https://hisqu.de> ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path dcterms:publisher
+    ] , [
+        sh:maxCount "1"^^xsd:integer ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path vann:preferredNamespacePrefix
+    ] , [
+        sh:languageIn ( "en" "de" ) ;
+        sh:minCount "2"^^xsd:integer ;
+        sh:path skos:changeNote
+    ] , [
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:maxCount "1"^^xsd:integer ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path dcterms:license
+    ] , [
+        sh:maxCount "1"^^xsd:integer ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path owl:versionInfo ;
+        sh:pattern "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    ] , [
+        sh:languageIn ( "en" "de" ) ;
+        sh:minCount "2"^^xsd:integer ;
+        sh:path dcterms:title ;
+        sh:uniqueLang "true"^^xsd:boolean
+    ] , [
+        sh:minCount "1"^^xsd:integer ;
+        sh:nodeKind sh:IRI ;
+        sh:path dcterms:creator
+    ] , [
+        sh:maxCount "1"^^xsd:integer ;
+        sh:minCount "1"^^xsd:integer ;
+        sh:path dcterms:bibliographicCitation
+    ] , [
+        sh:languageIn ( "en" "de" ) ;
+        sh:minCount "2"^^xsd:integer ;
+        sh:path dcterms:description ;
+        sh:uniqueLang "true"^^xsd:boolean
+    ] , [
+        sh:maxCount "1"^^xsd:integer ;
+        sh:path owl:priorVersion
+    ] ;
+    sh:sparql [
+        sh:message "VS-16: a release has an owl:versionIRI that ends with its owl:versionInfo; a development version, a pre-release such as 1.2.0-dev, has none (W-12); vann:preferredNamespaceUri is the ontology's IRI with \"#\"." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                $this owl:versionInfo ?v .\n                OPTIONAL { $this owl:versionIRI ?iri }\n                FILTER ((CONTAINS(STR(?v), \"-\") && BOUND(?iri))\n                    || (!CONTAINS(STR(?v), \"-\") && (!BOUND(?iri) || !STRENDS(STR(?iri), CONCAT(\"/\", STR(?v)))))\n                    || NOT EXISTS { $this vann:preferredNamespaceUri ?uri . FILTER (STR(?uri) = CONCAT(STR($this), \"#\")) })\n            }"
+    ] ;
+    sh:targetNode <https://w3id.org/hisqu/dmw/process> , <https://w3id.org/hisqu/dmw/terms> .
+
+vs:VS-17-CreatorIsNoPlaceholder a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "VS-17: dcterms:creator is still a placeholder; name the creator's ORCID IRI before the release (VR-8)." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this ?value WHERE {\n                $this dcterms:creator ?value . FILTER (STRSTARTS(STR(?value), \"urn:x-placeholder:\"))\n            }"
+    ] ;
+    sh:targetNode <https://w3id.org/hisqu/dmw/process> , <https://w3id.org/hisqu/dmw/terms> .
+
+vs:VS-18-NoShapesInOntology a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-18: the released ontology carries no SHACL shapes; they live in shapes items." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this ?value WHERE {\n                ?value a ?k . FILTER (STRSTARTS(STR(?k), \"http://www.w3.org/ns/shacl#\"))\n            }"
+    ] ;
+    sh:targetNode <https://w3id.org/hisqu/dmw/process> .
+
+vs:VS-19-AbstractAndReservedAreCurrent a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-19: dmwp:abstract and dmwp:reservedFor mark current local terms only." ;
+        sh:prefixes vs:Prefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (!STRSTARTS(STR($this), STR(dmwp:)) || EXISTS { $this owl:deprecated true })\n            }"
+    ] ;
+    sh:targetSubjectsOf dmwp:abstract , dmwp:reservedFor .
+
+vs:VS-20-OneDefinitionAndExamplePerLanguage a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-20 (OOPS! P08): a local term has one obo:IAO_0000115 definition and one obo:IAO_0000112 example per language, not two." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this ?path WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this ?path ?a , ?b .\n                FILTER (?path IN (obo:IAO_0000115, obo:IAO_0000112) && LANG(?a) = LANG(?b) && STR(?a) != STR(?b))\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty , skos:Concept , skos:ConceptScheme .
+
+vs:VS-21-ScopeNotesInPairs a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-21: a scope note is written in English and in German, as a pair: a term with one in a language has one in the other, and has no scope note in a third language." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms\"))\n                BIND (EXISTS { $this skos:scopeNote ?en . FILTER (LANG(?en) = \"en\") } AS ?oneEn)\n                BIND (EXISTS { $this skos:scopeNote ?de . FILTER (LANG(?de) = \"de\") } AS ?oneDe)\n                BIND (EXISTS { $this skos:scopeNote ?en1 , ?en2 . FILTER (LANG(?en1) = \"en\" && LANG(?en2) = \"en\" && STR(?en1) != STR(?en2)) } AS ?twoEn)\n                BIND (EXISTS { $this skos:scopeNote ?de1 , ?de2 . FILTER (LANG(?de1) = \"de\" && LANG(?de2) = \"de\" && STR(?de1) != STR(?de2)) } AS ?twoDe)\n                FILTER (?oneEn != ?oneDe || ?twoEn != ?twoDe\n                    || EXISTS { $this skos:scopeNote ?other . FILTER (LANG(?other) != \"en\" && LANG(?other) != \"de\") })\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty , owl:Ontology .
+
+vs:VS-22-NoRecordCodesInPublishedText a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-22: labels, titles, descriptions, definitions, examples, comments and scope notes are published text and name no internal design-record code (such as ADR-0029, FR-12, X-05, F72 or V6); a code belongs in a skos:editorialNote. Standard names such as SHA-256 or RFC-3339 are no codes." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this ?path ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms\"))\n                $this ?path ?value .\n                FILTER (?path IN (rdfs:label, rdfs:comment, dcterms:title, dcterms:description, obo:IAO_0000115, obo:IAO_0000112, skos:scopeNote, skos:definition, skos:prefLabel, skos:altLabel))\n                # A code: one to three capitals, a hyphen and a number (three capitals other\n                # than SHA, UTF, ISO and RFC, spelt out since SPARQL regexes have no\n                # lookahead), or F and two or three digits, or V and one or two.\n                FILTER (REGEX(STR(?value), CONCAT(\"(^|[^A-Za-z0-9-])(\",\n                    \"([A-Z]{1,2}|[A-HJ-QTV-Z][A-Z]{2}|S[A-GI-Z][A-Z]|SH[B-Z]|U[A-SU-Z][A-Z]|UT[A-EG-Z]|I[A-RT-Z][A-Z]|IS[A-NP-Z]|R[A-EG-Z][A-Z]|RF[ABD-Z])-[0-9]+[a-z]?\",\n                    \"|F[0-9]{2,3}|V[0-9]{1,2})([^A-Za-z0-9-]|$)\")))\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty , owl:Ontology , skos:Concept , skos:ConceptScheme .
+
+vs:VS-23-P34-UsedClassIsDeclared a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-23 (OOPS! P34): a local IRI used as a class (a type, superclass, domain, range, disjoint class or the class of a restriction) is declared an owl:Class or rdfs:Datatype." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS { $this a owl:Class }\n                FILTER NOT EXISTS { $this a rdfs:Datatype }\n            }"
+    ] ;
+    sh:targetObjectsOf rdf:type , rdfs:domain , rdfs:range , rdfs:subClassOf , owl:allValuesFrom , owl:disjointWith , owl:onClass , owl:someValuesFrom .
+
+vs:VS-24-P35-UsedPropertyIsDeclared a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-24 (OOPS! P35): every property a term or ontology header of DMW's ontologies uses is declared in them or in a vocabulary the project holds, an owl:ObjectProperty, owl:DatatypeProperty or owl:AnnotationProperty; RDF, RDFS and OWL's own are exempt." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this ?path WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms\"))\n                $this ?path ?any .\n                FILTER (!STRSTARTS(STR(?path), \"http://www.w3.org/1999/02/22-rdf-syntax-ns#\")\n                    && !STRSTARTS(STR(?path), \"http://www.w3.org/2000/01/rdf-schema#\")\n                    && !STRSTARTS(STR(?path), \"http://www.w3.org/2002/07/owl#\"))\n                FILTER NOT EXISTS {\n                    { ?path a ?kind } UNION { GRAPH <urn:dmw:check-run:held> { ?path a ?kind } }\n                    FILTER (?kind IN (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty))\n                }\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty , owl:Ontology , skos:Concept , skos:ConceptScheme .
+
+vs:VS-25-P06-NoHierarchyCycle a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-25 (OOPS! P06): no local class or property is its own superclass or superproperty through rdfs:subClassOf or rdfs:subPropertyOf; a cycle makes its members equivalent." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER (EXISTS { $this rdfs:subClassOf+ $this } || EXISTS { $this rdfs:subPropertyOf+ $this })\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:ObjectProperty .
+
+vs:VS-26-P19-OneDomainOneRange a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-26 (OOPS! P19): a local property has at most one rdfs:domain and one rdfs:range; two mean their intersection, not either one (name a union class instead)." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this ?path ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this ?path ?value , ?other .\n                FILTER (?path IN (rdfs:domain, rdfs:range) && ?value != ?other)\n            }"
+    ] ;
+    sh:targetClass owl:DatatypeProperty , owl:ObjectProperty .
+
+vs:VS-27-P22-NamingConvention a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-27 (OOPS! P22): a local class is named in UpperCamelCase and a local property in lowerCamelCase, letters and digits only." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                BIND (STRAFTER(STR($this), \"#\") AS ?name)\n                FILTER ((EXISTS { $this a owl:Class } && !REGEX(?name, \"^[A-Z][A-Za-z0-9]*$\"))\n                    || (EXISTS { $this a ?kind . FILTER (?kind IN (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty)) }\n                        && !REGEX(?name, \"^[a-z][A-Za-z0-9]*$\")))\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:ObjectProperty .
+
+vs:VS-28-P04-ConnectedClass a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "VS-28 (OOPS! P04): a current local class is connected: it has a superclass or a subclass, or is a type, domain, range, disjoint or equivalent class or part of a class expression." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                FILTER NOT EXISTS { $this rdfs:subClassOf|owl:equivalentClass|owl:disjointWith ?other . FILTER (?other != $this && ?other != owl:Thing) }\n                FILTER NOT EXISTS {\n                    ?user rdfs:subClassOf|rdf:type|rdfs:domain|rdfs:range|owl:disjointWith|owl:equivalentClass|rdf:first|owl:someValuesFrom|owl:allValuesFrom|owl:onClass $this .\n                    FILTER (?user != $this)\n                }\n            }"
+    ] ;
+    sh:targetClass owl:Class .
+
+vs:VS-29-OneSubclassOnly a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "VS-29: a current local class with exactly one current subclass is a smell: the two may be one class, or a sibling is missing." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT $this ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                FILTER NOT EXISTS { $this owl:deprecated true }\n                ?value rdfs:subClassOf $this .\n                FILTER (?value != $this && (STRSTARTS(STR(?value), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR(?value), \"https://w3id.org/hisqu/dmw/terms#\")))\n                FILTER NOT EXISTS { ?value owl:deprecated true }\n                FILTER NOT EXISTS {\n                    ?sibling rdfs:subClassOf $this .\n                    FILTER (?sibling != ?value && ?sibling != $this)\n                    FILTER NOT EXISTS { ?sibling owl:deprecated true }\n                }\n            }"
+    ] ;
+    sh:targetClass owl:Class .
+
+vs:VS-30-CoreNamesNoModuleTerm a sh:NodeShape ;
+    sh:sparql [
+        sh:message "VS-30: the core of an ontology never needs one of its modules: no axiom of a core term (rdfs:isDefinedBy the ontology) names a term of a module (rdfs:isDefinedBy a part, dcterms:isPartOf the ontology), and no core term is typed with a module's class; an equivalence, identity, inverse or disjointness is read both ways, and a list a core term is defined by is read member by member." ;
+        sh:prefixes vs:QualityPrefixes ;
+        sh:select "\n            SELECT DISTINCT $this ?path ?value WHERE {\n                FILTER (STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/process#\") || STRSTARTS(STR($this), \"https://w3id.org/hisqu/dmw/terms#\"))\n                $this rdfs:isDefinedBy ?ontology .\n                FILTER (STR(?ontology) = STRBEFORE(STR($this), \"#\"))\n                { $this ?path ?value .\n                  FILTER (?path IN (rdf:type, rdfs:subClassOf, rdfs:subPropertyOf, rdfs:domain, rdfs:range, owl:equivalentClass, owl:equivalentProperty, owl:sameAs, owl:inverseOf, owl:disjointWith, owl:propertyDisjointWith)) }\n                UNION\n                { ?value ?path $this .\n                  FILTER (?path IN (owl:equivalentClass, owl:equivalentProperty, owl:sameAs, owl:inverseOf, owl:disjointWith, owl:propertyDisjointWith)) }\n                UNION\n                { $this ?path ?list .\n                  FILTER (?path IN (owl:propertyChainAxiom, owl:unionOf, owl:intersectionOf, owl:oneOf, owl:hasKey))\n                  ?list rdf:rest*/rdf:first ?value . }\n                ?value rdfs:isDefinedBy ?module .\n                ?module dcterms:isPartOf ?ontology .\n            }"
+    ] ;
+    sh:targetClass owl:AnnotationProperty , owl:Class , owl:DatatypeProperty , owl:NamedIndividual , owl:ObjectProperty .

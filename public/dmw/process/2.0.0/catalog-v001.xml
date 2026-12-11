@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://w3id.org/hisqu/dmw/process" uri="../2.0.0.ttl"/>
+    <uri name="https://w3id.org/hisqu/dmw/process/2.0.0" uri="../2.0.0.ttl"/>
+    <uri name="https://w3id.org/hisqu/dmw/process/core" uri="../core/2.0.0.ttl"/>
+    <uri name="https://w3id.org/hisqu/dmw/process/core/2.0.0" uri="../core/2.0.0.ttl"/>
+    <uri name="https://w3id.org/hisqu/dmw/process/platform" uri="../platform/2.0.0.ttl"/>
+    <uri name="https://w3id.org/hisqu/dmw/process/platform/2.0.0" uri="../platform/2.0.0.ttl"/>
+</catalog>

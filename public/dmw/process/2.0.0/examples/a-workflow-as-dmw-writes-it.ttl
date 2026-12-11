@@ -1,0 +1,474 @@
+# A fictional process graph in dmw-process 1.2.0-dev, as DMW's process graph
+# writer writes it for the item files in seed/dmw-process-ontology/example-items:
+# project "Letters of Anna", Workflow "Tag place names". Each node has its most
+# specific DMW class only; the OWL 2 RL closure derives the rest.
+# Every name is invented.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dmwp: <https://w3id.org/hisqu/dmw/process#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix wfdesc: <http://purl.org/wf4ever/wfdesc#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://dmw.example.org/collections/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc> a dmwp:ContentVersion .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places/link> a wfdesc:DataLink ;
+    wfdesc:hasSink <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places> ;
+    wfdesc:hasSource <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/outputs/result> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/inputs/letter/link> a wfdesc:DataLink ;
+    wfdesc:hasSink <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/inputs/letter> ;
+    wfdesc:hasSource <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/outputs/letters> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places/link> a wfdesc:DataLink ;
+    wfdesc:hasSink <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places> ;
+    wfdesc:hasSource <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/outputs/result> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/inputs/letter/link> a wfdesc:DataLink ;
+    wfdesc:hasSink <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/inputs/letter> ;
+    wfdesc:hasSource <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/outputs/letters> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035>,
+        dmwp:Tool ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/inputs/scan> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/outputs/letters> ;
+    schema:description "Split the pages of a scanned letter book at its page breaks." ;
+    schema:name "split_old" ;
+    schema:runtimePlatform "node" ;
+    dmwp:contentDigest "sha256-jcs:c02135c296ea66635e746228261c7eb9d0d9aab74ac90ef10ad85ac990862287" ;
+    dmwp:hasModelUse dmwp:NoneModelUse ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7/versions/5555555555555555555555555555555555555555> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7>,
+        dmwp:CuratedFile ;
+    dcterms:format <https://www.iana.org/assignments/media-types/text/markdown> ;
+    schema:description "Old spellings of the places in the letters, with today's names." ;
+    schema:name "Old place names" ;
+    dmwp:contentDigest "sha256-jcs:7f1a53a7b12dc8158afa99a60b9930328abd21c518691f38ace52f73d1d7d6e6" ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2/versions/7777777777777777777777777777777777777777> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2>,
+        dmwp:Bindings ;
+    dcterms:format <https://www.iana.org/assignments/media-types/application/json> ;
+    schema:description "Which items fill the roles the steps read, and which Workflows the project runs." ;
+    schema:name "Bindings of Letters of Anna" ;
+    dmwp:binds <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2/versions/7777777777777777777777777777777777777777/bindings/place_glossary> ;
+    dmwp:bindsWorkflow <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c> ;
+    dmwp:contentDigest "sha256-jcs:96246146fa98d5fdfc56833fd0ca19b04e3a828fd853341ee925fc932080c3e6" ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:ExtractedStatements .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan> a dmwp:Parameter ;
+    schema:description "The pages of the scanned letter book." ;
+    schema:name "Scan" ;
+    schema:position 1 ;
+    schema:valueRequired true ;
+    dmwp:destination "split.scan" ;
+    dmwp:fillsInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/inputs/scan> ;
+    dmwp:key "scan" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/inputs/scan> a dmwp:Parameter ;
+    dmwp:key "scan" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split/outputs/letters> a dmwp:Parameter ;
+    p-plan:isOutputVarOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split> ;
+    dmwp:key "letters" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag> a dmwp:WorkflowStep ;
+    p-plan:hasInputVar <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/inputs/letter> ;
+    p-plan:isPrecededBy <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split> ;
+    p-plan:isStepOfPlan <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222> ;
+    dmwp:key "tag" ;
+    dmwp:needsPersonInput false ;
+    dmwp:skippable true ;
+    dmwp:startMode dmwp:AutomaticStart ;
+    dmwp:stepRole dmwp:MainStep ;
+    dmwp:usesDefinition <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/outputs/result> a dmwp:Parameter ;
+    p-plan:isOutputVarOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag> ;
+    dmwp:key "result" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:ExtractedStatements .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan> a dmwp:Parameter ;
+    schema:description "The pages of the scanned letter book." ;
+    schema:name "Scan" ;
+    schema:position 1 ;
+    schema:valueRequired true ;
+    dmwp:destination "split.scan" ;
+    dmwp:fillsInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/inputs/scan> ;
+    dmwp:key "scan" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/inputs/scan> a dmwp:Parameter ;
+    dmwp:key "scan" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split/outputs/letters> a dmwp:Parameter ;
+    p-plan:isOutputVarOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split> ;
+    dmwp:key "letters" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag> a dmwp:WorkflowStep ;
+    p-plan:hasInputVar <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/inputs/letter> ;
+    p-plan:isPrecededBy <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split> ;
+    p-plan:isStepOfPlan <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111> ;
+    dmwp:key "tag" ;
+    dmwp:needsPersonInput false ;
+    dmwp:skippable true ;
+    dmwp:startMode dmwp:AutomaticStart ;
+    dmwp:stepRole dmwp:MainStep ;
+    dmwp:usesDefinition <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/outputs/result> a dmwp:Parameter ;
+    p-plan:isOutputVarOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag> ;
+    dmwp:key "result" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/outputs/letters> a dmwp:Parameter ;
+    schema:position 1 ;
+    dmwp:key "letters" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/outputs/letters/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/outputs/letters/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/bindings/glossary> a dmwp:Binding ;
+    dmwp:bindsRole <https://dmw.example.org/roles/place_glossary> ;
+    dmwp:hasSelectorKind dmwp:ItemSelector ;
+    dmwp:key "glossary" ;
+    dmwp:selectorVersion 1 .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/letter/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType xsd:string .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType xsd:decimal .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/answer> a dmwp:Parameter ;
+    schema:position 1 ;
+    dmwp:key "answer" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/answer/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/answer/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType xsd:string .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/result> a dmwp:Parameter ;
+    schema:position 2 ;
+    dmwp:key "result" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/result/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/result/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues false ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:ExtractedStatements .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/requirements/context_tokens> a dmwp:CapabilityRequirement ;
+    schema:minValue 128000 ;
+    schema:propertyID "context_tokens" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/requirements/tools> a dmwp:CapabilityRequirement ;
+    schema:propertyID "tools" ;
+    schema:value true .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b>,
+        dmwp:Prompt ;
+    schema:description "Asks the agent to mark every place name in one letter." ;
+    schema:name "Mark place names" ;
+    dmwp:contentDigest "sha256-jcs:ef64eea273a96148e6df661259881ff64ac7f480cd241f32198046267f41ef4b" ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f>,
+        dmwp:Tool ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/inputs/scan> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/outputs/letters> ;
+    schema:description "Split the pages of a scanned letter book into one text unit per letter." ;
+    schema:name "split_letters" ;
+    schema:runtimePlatform "python" ;
+    dmwp:contentDigest "sha256-jcs:ddbfc9c47005934f1a6cee57e1dcac5013c13baf916bfe662846b372ad0bfda2" ;
+    dmwp:hasModelUse dmwp:NoneModelUse ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/inputs/scan> a dmwp:Parameter ;
+    schema:description "The pages of the scanned letter book." ;
+    schema:name "Scan" ;
+    schema:valueRequired true ;
+    dmwp:key "scan" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/outputs/letters> a dmwp:Parameter ;
+    schema:description "One text unit per letter, in the order of the book." ;
+    schema:name "Letters" ;
+    dmwp:key "letters" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/outputs/letters/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111/outputs/letters/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/inputs/scan> a dmwp:Parameter ;
+    schema:description "The pages of the scanned letter book." ;
+    schema:name "Scan" ;
+    schema:valueRequired true ;
+    dmwp:key "scan" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/inputs/scan/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/inputs/scan/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/outputs/letters> a dmwp:Parameter ;
+    schema:description "One text unit per page." ;
+    schema:name "Letters" ;
+    dmwp:key "letters" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/outputs/letters/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035/versions/3333333333333333333333333333333333333333/outputs/letters/types/1> a dmwp:TypeAlternative ;
+    schema:multipleValues true ;
+    schema:position 1 ;
+    dmwp:valueType dmwp:TextUnit .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2/versions/7777777777777777777777777777777777777777/bindings/place_glossary> a dmwp:Binding ;
+    dmwp:bindsItem <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7> ;
+    dmwp:bindsRole <https://dmw.example.org/roles/place_glossary> ;
+    dmwp:key "place_glossary" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/split> a dmwp:WorkflowStep ;
+    p-plan:isStepOfPlan <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222> ;
+    dmwp:key "split" ;
+    dmwp:needsPersonInput true ;
+    dmwp:skippable false ;
+    dmwp:startMode dmwp:AutomaticStart ;
+    dmwp:stepRole dmwp:MainStep ;
+    dmwp:usesDefinition <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag/inputs/letter> a dmwp:Parameter ;
+    dmwp:key "letter" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:Workflow ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Draft .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57>,
+        dmwp:Workflow ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/inputs/scan> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places> ;
+    prov:wasDerivedFrom <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222> ;
+    schema:description "The same as Tag place names, for letters written in Latin." ;
+    schema:name "Tag Latin place names" ;
+    dmwp:contentDigest "sha256-jcs:d3b68d1f3fd777f747a35a9e89024d111759175d3ed8f17b977b6a5141f0140f" ;
+    dmwp:exports <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places> ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/split> a dmwp:WorkflowStep ;
+    p-plan:isStepOfPlan <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111> ;
+    dmwp:key "split" ;
+    dmwp:needsPersonInput true ;
+    dmwp:skippable false ;
+    dmwp:startMode dmwp:AutomaticStart ;
+    dmwp:stepRole dmwp:MainStep ;
+    dmwp:usesDefinition <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/steps/tag/inputs/letter> a dmwp:Parameter ;
+    dmwp:key "letter" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:StepDefinition ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97>,
+        dmwp:ToolStepDefinition ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/inputs/scan> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/outputs/letters> ;
+    schema:description "Split the scanned letter book into letters." ;
+    schema:name "Split the scan into letters" ;
+    dmwp:contentDigest "sha256-jcs:b623ae46c83e339b547b894304613d250aeb694cdfc85d0a7bede85281caad40" ;
+    dmwp:hasSlot <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/inputs/scan> ;
+    dmwp:involvesLlm false ;
+    dmwp:usesTool <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f/versions/1111111111111111111111111111111111111111> ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/inputs/scan> a dmwp:Parameter ;
+    schema:description "The pages of the scanned letter book." ;
+    schema:name "Scan" ;
+    schema:position 1 ;
+    schema:valueRequired true ;
+    dmwp:key "scan" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30943cd39b97/versions/1111111111111111111111111111111111111111/inputs/scan/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:StepDefinition ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020>,
+        dmwp:AgentStepDefinition ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/letter>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/answer>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/outputs/result> ;
+    schema:description "Mark the place names in one letter, reading old spellings against the glossary." ;
+    schema:name "Tag place names" ;
+    dmwp:binds <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/bindings/glossary> ;
+    dmwp:contentDigest "sha256-jcs:5c01baaf7dbc08b043432015432e8fbc93eea0a6c114e0dabefb6253b8d80ad7" ;
+    dmwp:hasSlot <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/letter>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold> ;
+    dmwp:involvesLlm true ;
+    dmwp:proposes dmwp:ExtractedStatements ;
+    dmwp:requiresCapability <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/requirements/context_tokens>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/requirements/tools> ;
+    dmwp:sessionMode dmwp:IsolatedSession ;
+    dmwp:usesPrompt <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333> ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/letter> a dmwp:Parameter ;
+    schema:description "One letter of the book." ;
+    schema:name "Letter" ;
+    schema:position 1 ;
+    schema:valueRequired true ;
+    dmwp:key "letter" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/letter/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note> a dmwp:Parameter ;
+    schema:description "A note for the agent." ;
+    schema:name "Note" ;
+    schema:position 3 ;
+    schema:valueRequired false ;
+    dmwp:key "note" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/note/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold> a dmwp:Parameter ;
+    schema:defaultValue "0.8"^^rdf:JSON ;
+    schema:description "How sure the agent must be to keep a place." ;
+    schema:name "Threshold" ;
+    schema:position 2 ;
+    schema:valueRequired false ;
+    dmwp:key "threshold" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444/inputs/threshold/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:Prompt ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309848737035> a owl:Class,
+        dmwp:Item ;
+    dcterms:isReplacedBy <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f> ;
+    rdfs:subClassOf dmwp:Tool ;
+    owl:deprecated true ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Deprecated ;
+    dmwp:lifecycleReason "Splits letters at page breaks." .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309a2558b8b2> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:ItemVersion ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/roles/place_glossary> a dmwp:Role ;
+    dmwp:key "place_glossary" .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:Workflow ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222> a <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c>,
+        dmwp:Workflow ;
+    wfdesc:hasInput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/inputs/scan> ;
+    wfdesc:hasOutput <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places> ;
+    schema:description "Split a scanned letter book into letters and mark the place names in each." ;
+    schema:name "Tag place names" ;
+    dmwp:contentDigest "sha256-jcs:53cd63a696f18f7c228c573a82a50f8aaed49517afdaf1ce911cb70f6b4581fd" ;
+    dmwp:exports <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places> ;
+    dmwp:versionOf <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places> a dmwp:Parameter ;
+    schema:position 1 ;
+    dmwp:key "places" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/exports/places/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places> a dmwp:Parameter ;
+    schema:position 1 ;
+    dmwp:key "places" ;
+    dmwp:typeAlternative <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309338d9cd57/versions/1111111111111111111111111111111111111111/exports/places/types/1> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30970a21cc6f> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:Tool ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30992ee99df7> a owl:Class,
+        dmwp:Item ;
+    rdfs:subClassOf dmwp:ItemVersion ;
+    dmwp:hasCurator <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:inModule <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dmwp:lifecycle dmwp:Active .
+
+<https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> a dmwp:Project .
+

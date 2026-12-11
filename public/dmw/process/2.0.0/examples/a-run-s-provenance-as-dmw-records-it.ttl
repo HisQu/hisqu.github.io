@@ -1,0 +1,79 @@
+# A fictional run's provenance in dmw-process 1.2.0-dev, as DMW's provenance
+# writer writes it for one result of the run of the step "tag" of "Tag place names":
+# the agent turn, the run of the step it is part of, and the Thread. PROV-O and P-Plan;
+# no local run classes. Every name is invented.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dmwp: <https://w3id.org/hisqu/dmw/process#> .
+@prefix dmwt: <https://w3id.org/hisqu/dmw/terms#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://dmw.example.org/extractions/01a257cc-b63f-7335-bd94-309b93fd8b88/7> a prov:Entity ;
+    dcterms:isPartOf <https://dmw.example.org/projects/01a257cc-b63f-7335-bd94-309d6e8b1699> ;
+    dcterms:source <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/entries/7> ;
+    prov:generatedAtTime "2026-10-28T08:00:00+00:00"^^xsd:dateTime ;
+    prov:has_provenance <https://dmw.example.org/extractions/01a257cc-b63f-7335-bd94-309b93fd8b88/7/provenance> ;
+    prov:wasDerivedFrom <https://dmw.example.org/collections/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30a0f1e2d3c4/versions/9999999999999999999999999999999999999999> ;
+    prov:wasGeneratedBy <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944> .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222> a prov:Entity .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333> a prov:Entity .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc> a prov:Entity .
+
+<https://dmw.example.org/routes/agent/coding-agent/default> a dmwp:AgentRoute .
+
+<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88> a prov:Activity .
+
+<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/steps/tag/runs/5> a p-plan:Activity,
+        prov:Activity ;
+    dcterms:isPartOf <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88> ;
+    p-plan:correspondsToStep <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222/steps/tag> .
+
+<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944> a prov:Activity ;
+    dcterms:isPartOf <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/steps/tag/runs/5> ;
+    dcterms:source <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/entries/5>,
+        <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/entries/8> ;
+    dcterms:type dmwt:AgentTurn ;
+    prov:endedAtTime "2026-10-28T08:04:00+00:00"^^xsd:dateTime ;
+    prov:generated <https://dmw.example.org/extractions/01a257cc-b63f-7335-bd94-309b93fd8b88/7> ;
+    prov:qualifiedAssociation <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944/associations/agent/default>,
+        <https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944/associations/host/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    prov:startedAtTime "2026-10-28T08:00:00+00:00"^^xsd:dateTime ;
+    prov:used <https://dmw.example.org/collections/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30922f5eb73c/versions/2222222222222222222222222222222222222222>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30968271dd8b/versions/3333333333333333333333333333333333333333>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc>,
+        <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30a0f1e2d3c4/versions/9999999999999999999999999999999999999999> ;
+    prov:wasAssociatedWith <https://dmw.example.org/software-agents/agent/coding-agent/default>,
+        <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    dmwp:runsWith <https://dmw.example.org/routes/agent/coding-agent/default> ;
+    dmwt:inputDigest "sha256-jcs:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ;
+    dmwt:serverVersion "0.1.0" .
+
+<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944/associations/agent/default> a prov:Association ;
+    prov:agent <https://dmw.example.org/software-agents/agent/coding-agent/default> ;
+    prov:hadPlan <https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444> ;
+    prov:hadRole dmwt:AgentRole .
+
+<https://dmw.example.org/threads/01a257cc-b63f-7335-bd94-309b93fd8b88/turns/01a257cc-b63f-7335-bd94-309faefeb944/associations/host/01a257cc-b63f-7335-bd94-309c4c1d20b0> a prov:Association ;
+    prov:agent <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> ;
+    prov:hadRole dmwt:HostRole .
+
+<https://dmw.example.org/collections/01a257cc-b63f-7335-bd94-309ef238b43f/versions/cccccccccccccccccccccccccccccccccccccccc> a prov:Entity .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-309543497020/versions/4444444444444444444444444444444444444444> a prov:Entity,
+        prov:Plan .
+
+<https://dmw.example.org/items/01a257cc-b63f-7335-bd94-30a0f1e2d3c4/versions/9999999999999999999999999999999999999999> a prov:Entity .
+
+<https://dmw.example.org/software-agents/agent/coding-agent/default> a prov:SoftwareAgent ;
+    prov:actedOnBehalfOf <https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> .
+
+<https://dmw.example.org/users/01a257cc-b63f-7335-bd94-309c4c1d20b0> a prov:Person .
+

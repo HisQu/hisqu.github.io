@@ -1,0 +1,10 @@
+# PCQ-6: Which process schemas read an artifact, directly or through a skill?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+SELECT DISTINCT ?workflow ?artifact WHERE {
+  ?workflow a dmwp:Workflow ;
+    dmwp:reliesOn/dmwp:versionOf? ?artifact .
+  ?artifactVersion dmwp:versionOf ?artifact ;
+    a dmwp:CuratedFile .
+}

@@ -1,0 +1,24 @@
+# PCQ-5: Which roles do the project's own process schemas, and the library process schemas its bindings name, need that its bindings do not fill?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+PREFIX p-plan: <http://purl.org/net/p-plan#>
+SELECT DISTINCT ?workflow ?role WHERE {
+  ?project a dmwp:Project .
+  ?workflow a dmwp:Workflow ;
+    dmwp:versionOf ?item .
+  {
+    ?item dmwp:inModule ?project .
+  } UNION {
+    ?named a dmwp:Bindings ;
+      dmwp:versionOf/dmwp:inModule ?project ;
+      dmwp:bindsWorkflow ?item .
+  }
+  ?workflow ((^p-plan:isStepOfPlan)?/(dmwp:hasDefinitionBinding|dmwp:binds)?/dmwp:pins)+ ?pinned .
+  ?pinned dmwp:binds/dmwp:bindsRole ?role .
+  FILTER NOT EXISTS {
+    ?bindings a dmwp:Bindings ;
+      dmwp:versionOf/dmwp:inModule ?project ;
+      dmwp:binds/dmwp:bindsRole ?role .
+  }
+}
