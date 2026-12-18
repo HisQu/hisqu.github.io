@@ -380,6 +380,66 @@
     <script id="schema.org" type="application/ld+json">
 [
   {
+    "@id": "https://w3id.org/hisqu/dmw/process#LifecycleStates",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "list of lifecycle states"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/hisqu/dmw/process#AttachmentStates",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "list of states of attached data"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/hisqu/dmw/process#SelectorKinds",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "list of selector kinds"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/hisqu/dmw/process#StepRoles",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "list of step roles"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/hisqu/dmw/process#StartModes",
+    "@type": [
+      "https://schema.org/DefinedTermSet"
+    ],
+    "https://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "list of start modes"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/hisqu/dmw/process",
     "@type": [
       "https://schema.org/DefinedTermSet"
@@ -398,13 +458,13 @@
     "https://schema.org/dateIssued": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-11"
+        "@value": "2026-12-18"
       }
     ],
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-11"
+        "@value": "2026-12-18"
       }
     ],
     "https://schema.org/description": [
@@ -435,26 +495,14 @@
     ]
   },
   {
-    "@id": "https://w3id.org/hisqu/dmw/process#ModelUses",
+    "@id": "https://w3id.org/hisqu/dmw/process#ResponseKinds",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "list of AI model uses"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/hisqu/dmw/process#StartModes",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "list of start modes"
+        "@value": "list of response kinds"
       }
     ]
   },
@@ -471,26 +519,26 @@
     ]
   },
   {
-    "@id": "https://w3id.org/hisqu/dmw/process#SelectorKinds",
+    "@id": "https://w3id.org/hisqu/dmw/process#ImportModes",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "list of selector kinds"
+        "@value": "list of import modes"
       }
     ]
   },
   {
-    "@id": "https://w3id.org/hisqu/dmw/process#StepRoles",
+    "@id": "https://w3id.org/hisqu/dmw/process#ModelUses",
     "@type": [
       "https://schema.org/DefinedTermSet"
     ],
     "https://schema.org/name": [
       {
         "@language": "en",
-        "@value": "list of step roles"
+        "@value": "list of AI model uses"
       }
     ]
   },
@@ -507,42 +555,6 @@
     ]
   },
   {
-    "@id": "https://w3id.org/hisqu/dmw/process#ImportModes",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "list of import modes"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/hisqu/dmw/process#ResponseKinds",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "list of response kinds"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/hisqu/dmw/process#LifecycleStates",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "list of lifecycle states"
-      }
-    ]
-  },
-  {
     "@id": "https://w3id.org/hisqu/dmw/process#CheckOutcomes",
     "@type": [
       "https://schema.org/DefinedTermSet"
@@ -551,18 +563,6 @@
       {
         "@language": "en",
         "@value": "list of check outcomes"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/hisqu/dmw/process#AttachmentStates",
-    "@type": [
-      "https://schema.org/DefinedTermSet"
-    ],
-    "https://schema.org/name": [
-      {
-        "@language": "en",
-        "@value": "list of states of attached data"
       }
     ]
   }
@@ -630,13 +630,13 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-11</p></dd>
+            <dd><p>2026-12-18</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/issued" title="Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty. Defined in DCMI Metadata Terms">Date Issued</a>
             </dt>
-            <dd><p>2026-12-11</p></dd>
+            <dd><p>2026-12-18</p></dd>
           </div>
           <div>
             <dt>
@@ -651,14 +651,22 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://w3id.org/hisqu/dmw/process/2.0.0">https://w3id.org/hisqu/dmw/process/2.0.0</a>
+              <a href="https://w3id.org/hisqu/dmw/process/2.1.0">https://w3id.org/hisqu/dmw/process/2.1.0</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>2.0.0</p></dd>
+            <dd><p>2.1.0</p></dd>
+          </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
+            </dt>
+            <dd>
+              <a href="https://w3id.org/hisqu/dmw/process/2.0.0">https://w3id.org/hisqu/dmw/process/2.0.0</a>
+            </dd>
           </div>
           <div>
             <dt>
@@ -747,7 +755,7 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/bibliographicCitation" title="A bibliographic reference for the resource. Defined in None">Bibliographic Citation</a>
             </dt>
-            <dd><p>Mitschunas, J. (2026). DMW process ontology (Version 2.0.0). HisQu project, Friedrich Schiller University Jena. https://w3id.org/hisqu/dmw/process/2.0.0</p></dd>
+            <dd><p>Mitschunas, J. (2026). DMW process ontology (Version 2.1.0). HisQu project, Friedrich Schiller University Jena. https://w3id.org/hisqu/dmw/process/2.1.0</p></dd>
           </div>
           <div>
             <dt>
@@ -815,6 +823,9 @@
                 <li><p>1.0.0, the first release: names follow P-Plan and CWL (step definition, workflow step, uses definition); plain values are XML Schema datatypes; near-synonyms replaced by PROV and schema.org terms; step definitions and tools no longer entail p-plan:Step; new content version and memory types; every term defined and exemplified in English and German; restrictions moved to SHACL.</p></li>
                 <li><p>1.1.0: the LLM route is no longer data; it is what a run of an agent step runs with (dmwp:LlmRoute, dmwp:runsWith, dmwp:AgentRoute, dmwp:ApiKeyRoute), and a step states what it needs of it (dmwp:CapabilityRequirement, dmwp:requiresCapability). By the version rule that redefinition would be major; it ships as a minor release by the maintainer's decision of 28 Oct 2026, because no step and no stored data used it as data. New: the talk step (dmwp:TalkStepDefinition, dmwp:offersTalk); agent session modes (dmwp:SessionMode, dmwp:ThreadSession, dmwp:IsolatedSession, dmwp:sessionMode); an item is the class of its versions and may be a more specific kind of another (rdfs:subClassOf between items); six Workflow purpose classes (accept results, draft questions, edit an item, keep a memory, present documents, review memories); the state of data attached to a document (dmwp:AttachmentState, dmwp:Accepted, dmwp:Proposed, dmwp:developmentStage); preferred labels for the four step kinds.</p></li>
                 <li><p>2.0.0: labels, definitions and notes use run (Durchlauf in German) for a Workflow execution; IRIs and semantics are unchanged. Display words (skos:prefLabel): a Workflow and its kinds are a process schema (Prozessschema in German), a workflow step a process schema step, an input slot an input (Eingabe), capability overrides capability corrections (Fähigkeitskorrekturen). New: a Workflow's declared outcome (dmwp:OutcomeCondition and its kinds, dmwp:outcomeCondition, dmwp:readsOutput, dmwp:expectedChoice); the two step axes, whether a placement needs a person's input (dmwp:needsPersonInput) and whether an LLM carries out part of a step (dmwp:involvesLlm); an agent step's own agent instructions (dmwp:usesAgentInstructions); a recorded result as a data type (dmwp:ResultReference), so a step input takes one by its name; the common class of the review response kinds (dmwp:ReviewResponseKind), so every review may offer a talk step and ask for a comment, and the talk goes to the agent whose output the reviewed input derives from, also through tool steps (dmwp:offersTalk); whether a run may skip a placed step, as no later step requires what it delivers (dmwp:skippable); a project's work board of typed artifacts, its columns by derived status (dmwp:WorkBoard, dmwp:BoardColumn, dmwp:hasColumn, dmwp:itemSchema, dmwp:statusKey). Also: a step definition is stated as a wfdesc:Process, as wfdesc defines it; sibling kinds of step definition, LLM route, corpus entry and outcome condition are disjoint; skos:prefLabel is declared, so the file is in OWL 2 RL and DL; references to DMW's design records moved from rdfs:comment and definitions to skos:editorialNote; definitions of several terms say what the term is rather than repeat its name. dmwp:Role is no longer a subclass of prov:Role: a project-dependent input slot is not the function an agent or entity has in an activity, which is how PROV-O defines a role; by the version rule this is a redefinition, so the next release is a major one. Twenty-one terms carry the words of neighbouring fields as skos:altLabel and skos:hiddenLabel, so that a search in another field's words finds them. Every closed list of values is a subclass of skos:Concept and a skos:ConceptScheme of its values. An outcome condition is an EP-Plan constraint; an item's lifecycle state is also its adms:status, as in DCAT 3 and PKO; four lifecycle values are mapped (skos:closeMatch) to PKO's procedure statuses, and six terms name a close term of OSLC Configuration Management, CWL, wfdesc or PKO (rdfs:seeAlso); an item is a schema:CreativeWork, as its versions are; an item version is an oslc_config:VersionResource. The kinds of selector and the kinds of AI model a tool calls are terms (dmwp:SelectorKind and its thirteen kinds with dmwp:hasSelectorKind; dmwp:ModelUse, dmwp:NoneModelUse and dmwp:EmbeddingModelUse with dmwp:hasModelUse); the text properties dmwp:selectorKind and dmwp:modelUse are deprecated and replaced by them; an input source that no selector fills, a role a project's bindings fill or a skill's bundled artifact, states no selector kind and no selector format version. The terms only DMW's own software needs form a platform module on top of the core (rdfs:isDefinedBy <a href="https://w3id.org/hisqu/dmw/process/platform">https://w3id.org/hisqu/dmw/process/platform</a>); a release publishes the whole ontology at the namespace document and the core and the module beside it; IRIs are unchanged. The type system is core: dmwp:BaseType and dmwp:literalType moved from the platform module to the core, so the core alone says which classes and datatypes may type an input; core definitions and scope notes no longer name DMW's own software. A workspace file may carry key-value metadata that a person, a run's start or a step states, each key a Web Annotation of the file with a schema:PropertyValue body (dmwp:WorkspaceFile). A check's outcome is a term (dmwp:CheckOutcome and its four values, dmwp:checkOutcome), so a check report states what dmwp:CheckPassesCondition reads; a step run names the step definition version it ran (dmwp:ranDefinition), as its plan is the Workflow version. A module is a prov:Entity, and each class without a parent says why in its scope note. One property says which tools a step definition or skill uses, stored or built in (dmwp:usesImplementation, above dmwp:usesTool and dmwp:usesBuiltInTool), and its range is the new dmwp:ToolImplementation, the parent of both kinds of tool: wfdesc:ProcessImplementation is not in the published wfdesc, so it is now only named as a close class (rdfs:seeAlso). Every exact version a run reads is pinned: an input source fixed to a version pins it with dmwp:bindsVersion, a default value with dmwp:usesDefaultValue, a maintained artifact's build step with dmwp:builtWith, a tool step's fixed proposal target with dmwp:proposesSuccessorOf, and dmwp:bindsItem names items only (audit D1, D2). The kinds of item version of the core are pairwise disjoint (audit D5). Reuse: the terms of other vocabularies are typed only, with no label, definition or rdfs:isDefinedBy of DMW's; SKOS is imported, as PROV-O and P-Plan are. New: an item's versions (dmwp:hasVersion, the inverse of dmwp:versionOf, below pav:hasVersion and dcat:hasVersion); parts at any depth (dmwp:hasPart and dmwp:isPartOf, transitive, below the Dublin Core pair, with the direct part properties below them); a plan's steps read forward (dmwp:hasStep, the inverse of p-plan:isStepOfPlan). The properties of runs have the domain prov:Activity; dmwp:valueType has no domain. New: what a resource uses directly (dmwp:usesDirectly, above dmwp:pins, dmwp:usesImplementation, dmwp:dependsOn and dmwp:bindsFiller, with a property chain that lifts what a part uses to its whole) and what it relies on in the end (dmwp:reliesOn, transitive, below dcterms:requires, which dmwp:pins and dmwp:dependsOn were directly below); a binding's slot and its filler (dmwp:bindsSlot, dmwp:bindsFiller); a definition's input sources are its parts. The concept schemes, dmwp:hasVersion and the general relations are abstract: DMW's writer states none of them, but for dmwp:isPartOf, which links the items of ontology modules, shapes graphs, competency questions, few-shot examples and derivation rules to their module, as dmwp:inModule links only process items. New: a person step's options (dmwp:ChoiceOption, dmwp:offersOption, parts of the step); the link forms of dmwp:destination and dmwp:proposesOutput (dmwp:fillsInput, below dmwp:bindsSlot, and dmwp:proposesParameter); the digest of the stored content of the kinds without dmwp:contentDigest (dmwp:fileDigest); a definition binding's wired inputs, as parts (dmwp:hasBindingInput, audit F26); the item versions a content version selects (dmwp:selects, audit Q12). Renamed (audit Q03, Q10), so that each name says what the class holds: Artifact is dmwp:CuratedFile, ExtractionResult dmwp:ExtractedStatements, DerivedData dmwp:HostDerivedData, DerivedRecords dmwp:CorpusDerivedRecords, and RecordedResult, new in this version, dmwp:ResultReference. dmwp:Bindings, dmwp:AnnotationSet and dmwp:WorkBoard are kinds of item version of their own, no longer curated files, and dmwp:Bindings is disjoint with the other kinds of the core. The file keeps none of the old names: DMW reads them in stored items as the new classes, and its process ontology upgrade rewrites the queries and shapes that name them. By the version rule a rename is a major change.</p></li>
+                <li><p>2.1.0: a project does not offer a library Workflow that its own active Workflow was derived from (scope note of dmwp:Workflow).</p></li>
+                <li><p>2.1.0: new kind of Workflow dmwp:ImportDocumentRecordsWorkflow, the import of an uploaded file of document records (purpose import_document_records).</p></li>
+                <li><p>2.1.0: scope notes on twelve terms say what each is easily confused with (dmwp:Workflow, dmwp:AgentStepDefinition, dmwp:ToolStepDefinition, dmwp:HumanStepDefinition, dmwp:Prompt, dmwp:usesPrompt, dmwp:Project, dmwp:Library, dmwp:Bindings, dmwp:CompetencyQuestion, dmwp:Release, dmwp:touchedIn); they come from the run of 14 Dec 2026 in the ontology's own project.</p></li>
               </ul>
             </dd>
           </div>
@@ -1027,6 +1038,9 @@
                       <ul class="hierarchy">
                         <li>
                           <a href="#PresentDocumentsWorkflow">document presentation Workflow</a>
+                        </li>
+                        <li>
+                          <a href="#ImportDocumentRecordsWorkflow">document records import Workflow</a>
                         </li>
                         <li>
                           <a href="#EditItemWorkflow">item edit Workflow</a>
@@ -2015,6 +2029,12 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a tool step (dmwp:ToolStepDefinition): its output comes from an agent working under its pinned prompt, not from a fixed script, even where the agent uses the step's tools. Not a talk step (dmwp:TalkStepDefinition), which only passes a person's request back to the agent of a reviewed agent step so that it submits a new output.</p></td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
               </th>
               <td>
@@ -2103,7 +2123,7 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. Defined in None">Hidden Label</a>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in None">Hidden Label</a>
               </th>
               <td><p>agent task</p></td>
             </tr>
@@ -2770,6 +2790,12 @@
               <td>
                 <a href="https://w3id.org/hisqu/dmw/process">DMW process ontology</a>
               </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a definition binding (dmwp:DefinitionBinding), which fills one abstract step inside one Workflow: project bindings state, for the whole project, which project items fill a library's roles and which library versions the project pins.</p></td>
             </tr>
             <tr>
               <th>
@@ -3675,6 +3701,12 @@
               <td>
                 <a href="https://w3id.org/hisqu/dmw/process">DMW process ontology</a>
               </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a shapes graph (dmwp:ShapesGraph), which checks a project's data model or process graph against SHACL shapes, nor a derivation rule (dmwp:DerivationRule), whose SPARQL CONSTRUCT adds triples: a competency question only asks, and its answer shows whether the data model and data can answer what the project needs to know.</p></td>
             </tr>
             <tr>
               <th>
@@ -5049,6 +5081,12 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not the person who answers, nor the answer: it defines what a person is asked in a run and the kind of response it asks for (dmwp:responseKind). Unlike an agent or tool step, no agent or script produces its output; a person does.</p></td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
               </th>
               <td>
@@ -5129,6 +5167,50 @@
                   <li><p>user task</p></li>
                 </ul>
               </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="ImportDocumentRecordsWorkflow">
+          <h3>document records import Workflowdocument records import process schema
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://w3id.org/hisqu/dmw/process#ImportDocumentRecordsWorkflow</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="https://w3id.org/hisqu/dmw/process/platform">DMW process ontology: platform module</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Workflow">Workflow</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.obolibrary.org/obo/IAO_0000115" title="The official definition, explaining the meaning of a class or property. Shall be Aristotelian, formalized and normalized. Can be augmented with colloquial definitions. Defined in None">Definition</a>
+              </th>
+              <td><p>A Workflow that imports one uploaded file of document records into a corpus as it is, for curator review.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.obolibrary.org/obo/IAO_0000112" title="A phrase describing how a term should be used and/or a citation to a work which uses it. May also include other kinds of examples that facilitate immediate understanding, such as widely know prototypes or instances of a class, or cases where a relation is said to hold. Defined in None">Example Of Usage</a>
+              </th>
+              <td><p>ex:items/wf-records/v2 a dmwp:ImportDocumentRecordsWorkflow . "Update the corpus from document records".</p></td>
             </tr>
           </table>
         </div>
@@ -5757,7 +5839,7 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. Defined in None">Hidden Label</a>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in None">Hidden Label</a>
               </th>
               <td><p>revision</p></td>
             </tr>
@@ -5926,6 +6008,12 @@
               <td>
                 <a href="https://w3id.org/hisqu/dmw/process">DMW process ontology</a>
               </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a project (dmwp:Project): other projects use a library's items at a pinned version, through their bindings, but do not change them; a project that needs a changed library item makes a derived copy of its own.</p></td>
             </tr>
             <tr>
               <th>
@@ -7009,6 +7097,12 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a library (dmwp:Library): a project's team changes its own items and applies them to its own corpus and data model, while it uses library items only at the versions it pins and binds.</p></td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
               </th>
               <td>
@@ -7056,6 +7150,12 @@
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
               <td><p>Other fields' words after MLflow Prompt Registry (prompt template), OpenAI Agents SDK (instructions).</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a skill (dmwp:Skill). An agent step gives its agent a prompt directly, while an agent loads a skill itself when the skill's description fits the task.</p></td>
             </tr>
             <tr>
               <th>
@@ -7222,6 +7322,12 @@
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
               <td><p>Other fields' words after DCAT 3 (dataset series and versions), Croissant.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not a content version (dmwp:ContentVersion), which saves the state of a project's process items: a release publishes knowledge data. It holds only accepted results, not results still proposed or under review.</p></td>
             </tr>
             <tr>
               <th>
@@ -8575,7 +8681,7 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. Defined in None">Hidden Label</a>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in None">Hidden Label</a>
               </th>
               <td><p>operator</p></td>
             </tr>
@@ -9096,6 +9202,12 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not the tool (dmwp:Tool) it runs. It pins one exact tool version and states the inputs to run it with.</p></td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
               </th>
               <td>
@@ -9425,6 +9537,17 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>A project that holds a Workflow derived from a library Workflow (prov:wasDerivedFrom between their versions) runs its copy instead: while the copy is active, the project does not offer the library Workflow for new work. The library's own state, other projects and work that pins the library Workflow stay as they are.</p></li>
+                  <li><p>Not a step definition (dmwp:StepDefinition): a Workflow does no work of its own, but places step definitions or other Workflows as keyed workflow steps (dmwp:WorkflowStep) and wires them together. Not a run either: one Workflow version can be run many times.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#subClassOf" title="The subject is a subclass of a class. Defined in The RDF Schema vocabulary (RDFS)">Sub Class Of</a>
               </th>
               <td>
@@ -9506,6 +9629,12 @@
                   </li>
                   <li>
                     <span>
+                      <a href="#ImportDocumentRecordsWorkflow">document records import Workflow</a>
+                      <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                    </span>
+                  </li>
+                  <li>
+                    <span>
                       <a href="#ImportUpstreamWorkflow">upstream import Workflow</a>
                       <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                     </span>
@@ -9559,7 +9688,7 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. Defined in None">Hidden Label</a>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in None">Hidden Label</a>
               </th>
               <td>
                 <ul class="pylodelitlist">
@@ -9707,7 +9836,7 @@
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. Defined in None">Hidden Label</a>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#hiddenLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in None">Hidden Label</a>
               </th>
               <td>
                 <ul class="pylodelitlist">
@@ -14138,6 +14267,12 @@
             </tr>
             <tr>
               <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not dmwp:selects: a content version selects every item version it holds, changed or not, while this property marks only the versions a change set changes, at that change set's head. It records a proposed change, so it does not by itself mean the change was merged.</p></td>
+            </tr>
+            <tr>
+              <th>
                 <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#domain" title="A domain of the subject property. Defined in The RDF Schema vocabulary (RDFS)">Domain</a>
               </th>
               <td>
@@ -14763,6 +14898,12 @@
               <td>
                 <a href="https://w3id.org/hisqu/dmw/process">DMW process ontology</a>
               </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Not dmwp:usesAgentInstructions: the prompt linked here is the task prompt, which says what the agent is to do and may have placeholders, while agent instructions say how the agent works in the step and are sent as written.</p></td>
             </tr>
             <tr>
               <th>
@@ -17327,6 +17468,9 @@
             </li>
             <li style="margin-left:10px;">
               <a href="#HumanStepDefinition">human step definitionperson step</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#ImportDocumentRecordsWorkflow">document records import Workflowdocument records import process schema</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#ImportMode">import mode</a>

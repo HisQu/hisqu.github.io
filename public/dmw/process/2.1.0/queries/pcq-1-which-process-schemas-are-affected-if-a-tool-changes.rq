@@ -1,0 +1,11 @@
+# PCQ-1: Which process schemas are affected if a tool changes?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+SELECT DISTINCT ?workflow ?tool WHERE {
+  ?workflow a dmwp:Workflow ;
+    dmwp:reliesOn ?implementation .
+  ?implementation a dmwp:ToolImplementation .
+  OPTIONAL { ?implementation dmwp:versionOf ?item }
+  BIND(COALESCE(?item, ?implementation) AS ?tool)
+}
