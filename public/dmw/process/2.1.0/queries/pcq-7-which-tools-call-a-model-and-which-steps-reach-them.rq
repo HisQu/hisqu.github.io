@@ -1,0 +1,11 @@
+# PCQ-7: Which tools call a model, and which steps reach them?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+SELECT DISTINCT ?tool ?modelUse ?step WHERE {
+  ?implementation dmwp:hasModelUse ?modelUse .
+  FILTER(?modelUse != dmwp:NoneModelUse)
+  OPTIONAL { ?implementation dmwp:versionOf ?item }
+  BIND(COALESCE(?item, ?implementation) AS ?tool)
+  OPTIONAL { ?step a dmwp:StepDefinition ; dmwp:reliesOn ?implementation }
+}

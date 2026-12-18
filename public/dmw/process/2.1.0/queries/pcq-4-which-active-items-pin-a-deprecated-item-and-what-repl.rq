@@ -1,0 +1,13 @@
+# PCQ-4: Which active items pin a deprecated item, and what replaces it?
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT DISTINCT ?pinner ?deprecated ?replacement WHERE {
+  ?pinnerVersion dmwp:versionOf ?pinner ;
+    dmwp:usesDirectly ?target .
+  ?pinner dmwp:lifecycle dmwp:Active .
+  ?target dmwp:versionOf ?deprecated .
+  ?deprecated dmwp:lifecycle dmwp:Deprecated .
+  OPTIONAL { ?deprecated dcterms:isReplacedBy ?replacement }
+}

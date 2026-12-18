@@ -1,0 +1,13 @@
+# PCQ-9: Which results came from a withdrawn item, for re-review?
+# No expected answer: asked on demand, its result is not checked.
+# Read over the graph and the ontology with owl_2_rl.
+
+PREFIX dmwp: <https://w3id.org/hisqu/dmw/process#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?result ?withdrawn ?reason WHERE {
+  ?withdrawn dmwp:lifecycle dmwp:Withdrawn .
+  OPTIONAL { ?withdrawn dmwp:lifecycleReason ?reason }
+  ?resultVersion (prov:wasDerivedFrom|dmwp:usesDirectly)/dmwp:versionOf? ?withdrawn ;
+    dmwp:versionOf ?result .
+  FILTER(?result != ?withdrawn)
+}

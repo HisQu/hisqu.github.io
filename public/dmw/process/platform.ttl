@@ -251,6 +251,14 @@ dmwp:HtmlPage a owl:Class , dmwp:BaseType ;
     rdfs:label "HTML page"@en , "HTML-Seite"@de ;
     rdfs:subClassOf dmwp:Data .
 
+dmwp:ImportDocumentRecordsWorkflow a owl:Class ;
+    obo:IAO_0000112 "ex:items/wf-records/v2 a dmwp:ImportDocumentRecordsWorkflow . \"Update the corpus from document records\"."@en , "ex:items/wf-records/v2 a dmwp:ImportDocumentRecordsWorkflow . „Das Korpus aus Dokumentdatensätzen aktualisieren“."@de ;
+    obo:IAO_0000115 "A Workflow that imports one uploaded file of document records into a corpus as it is, for curator review."@en , "Ein Workflow, der eine hochgeladene Datei mit Dokumentdatensätzen unverändert in ein Korpus importiert, zur Prüfung durch Kuratierende."@de ;
+    rdfs:isDefinedBy <https://w3id.org/hisqu/dmw/process/platform> ;
+    rdfs:label "Workflow zum Import von Dokumentdatensätzen"@de , "document records import Workflow"@en ;
+    rdfs:subClassOf dmwp:Workflow ;
+    skos:prefLabel "Prozessschema zum Import von Dokumentdatensätzen"@de , "document records import process schema"@en .
+
 dmwp:ImportMode a owl:Class ;
     obo:IAO_0000112 "ex:items/step-import/v1 dmwp:importMode dmwp:UpsertImport . Documents the import does not list are kept."@en , "ex:items/step-import/v1 dmwp:importMode dmwp:UpsertImport . Dokumente, die der Import nicht nennt, bleiben erhalten."@de ;
     obo:IAO_0000115 "How a corpus import that a tool step proposes is applied: as the whole corpus, or as additions and updates."@en , "Wie ein Korpusimport, den ein Werkzeugschritt vorschlägt, angewandt wird: als ganzes Korpus oder als Ergänzungen und Aktualisierungen."@de ;
@@ -939,6 +947,6 @@ dmwp:usesImplementation dmwp:abstract "true"^^xsd:boolean .
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:title "DMW process ontology: platform module"@en , "DMW-Prozessontologie: Plattformmodul"@de ;
     rdfs:label "DMW process ontology: platform module"@en , "DMW-Prozessontologie: Plattformmodul"@de ;
-    owl:imports <https://w3id.org/hisqu/dmw/process/core/2.0.0> ;
-    owl:versionIRI <https://w3id.org/hisqu/dmw/process/platform/2.0.0> ;
-    owl:versionInfo "2.0.0" .
+    owl:imports <https://w3id.org/hisqu/dmw/process/core/2.1.0> ;
+    owl:versionIRI <https://w3id.org/hisqu/dmw/process/platform/2.1.0> ;
+    owl:versionInfo "2.1.0" .

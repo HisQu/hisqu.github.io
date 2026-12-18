@@ -428,6 +428,19 @@
 		<rdfs:label xml:lang="de">HTML-Seite</rdfs:label>
 		<rdfs:subClassOf rdf:resource="https://w3id.org/hisqu/dmw/process#Data"/>
 	</rdf:Description>
+	<rdf:Description rdf:about="https://w3id.org/hisqu/dmw/process#ImportDocumentRecordsWorkflow">
+		<obo:IAO_0000112 xml:lang="en">ex:items/wf-records/v2 a dmwp:ImportDocumentRecordsWorkflow . &quot;Update the corpus from document records&quot;.</obo:IAO_0000112>
+		<obo:IAO_0000112 xml:lang="de">ex:items/wf-records/v2 a dmwp:ImportDocumentRecordsWorkflow . „Das Korpus aus Dokumentdatensätzen aktualisieren“.</obo:IAO_0000112>
+		<obo:IAO_0000115 xml:lang="en">A Workflow that imports one uploaded file of document records into a corpus as it is, for curator review.</obo:IAO_0000115>
+		<obo:IAO_0000115 xml:lang="de">Ein Workflow, der eine hochgeladene Datei mit Dokumentdatensätzen unverändert in ein Korpus importiert, zur Prüfung durch Kuratierende.</obo:IAO_0000115>
+		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+		<rdfs:isDefinedBy rdf:resource="https://w3id.org/hisqu/dmw/process/platform"/>
+		<rdfs:label xml:lang="de">Workflow zum Import von Dokumentdatensätzen</rdfs:label>
+		<rdfs:label xml:lang="en">document records import Workflow</rdfs:label>
+		<rdfs:subClassOf rdf:resource="https://w3id.org/hisqu/dmw/process#Workflow"/>
+		<skos:prefLabel xml:lang="de">Prozessschema zum Import von Dokumentdatensätzen</skos:prefLabel>
+		<skos:prefLabel xml:lang="en">document records import process schema</skos:prefLabel>
+	</rdf:Description>
 	<rdf:Description rdf:about="https://w3id.org/hisqu/dmw/process#ImportMode">
 		<obo:IAO_0000112 xml:lang="en">ex:items/step-import/v1 dmwp:importMode dmwp:UpsertImport . Documents the import does not list are kept.</obo:IAO_0000112>
 		<obo:IAO_0000112 xml:lang="de">ex:items/step-import/v1 dmwp:importMode dmwp:UpsertImport . Dokumente, die der Import nicht nennt, bleiben erhalten.</obo:IAO_0000112>
@@ -1555,8 +1568,8 @@
 		<rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
 		<rdfs:label xml:lang="en">DMW process ontology: platform module</rdfs:label>
 		<rdfs:label xml:lang="de">DMW-Prozessontologie: Plattformmodul</rdfs:label>
-		<owl:imports rdf:resource="https://w3id.org/hisqu/dmw/process/core/2.0.0"/>
-		<owl:versionIRI rdf:resource="https://w3id.org/hisqu/dmw/process/platform/2.0.0"/>
-		<owl:versionInfo>2.0.0</owl:versionInfo>
+		<owl:imports rdf:resource="https://w3id.org/hisqu/dmw/process/core/2.1.0"/>
+		<owl:versionIRI rdf:resource="https://w3id.org/hisqu/dmw/process/platform/2.1.0"/>
+		<owl:versionInfo>2.1.0</owl:versionInfo>
 	</rdf:Description>
 </rdf:RDF>
